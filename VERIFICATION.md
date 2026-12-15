@@ -1,5 +1,30 @@
 # Verification record · 15 December 2026
 
+## Multi-purpose workspace · v0.2.0
+
+A fresh Git archive on Linux x86_64 with CPython 3.12.16 installed 41 packages using the lock. Package versions are unchanged from the original run. After setup, uv ran offline.
+
+| Check | Actual result |
+| --- | --- |
+| `uv sync --locked --group dev` | Exit 0 in a fresh virtual environment using cached packages |
+| `uv run --locked pytest -q -rs` | Exit 0 · 116 passed and 16 blocked college tests skipped out of 132 |
+| New checks | 49/49 passed across workflow, CLI, monitoring and Streamlit interaction tests |
+| `uv run --locked ruff check .` | Exit 0 |
+| `uv run --locked ruff format --check .` | Exit 0 · 25 files checked |
+| Streamlit loopback health request | HTTP success with body ok |
+| CLI review of the release example | AWAITING_APPROVAL, exit 2 |
+| First output only, activity interrupted | PARTIAL, exit 2. Saved a checkpoint. |
+| Resume with the second output | PASS, exit 0 |
+| Original `python lab.py` | Exit 1 · 8/8 pending, 0/8 exact |
+
+Automated UI tests cover all six synthetic examples, custom contracts, checkpoint uploads, changed requirements, stale reports, page isolation and literal text. Tracking tests simulate a timeout, a save failure and a crash after all outputs arrive. They do not exercise an external agent provider. New inputs are synthetic. Browser-level download testing, a live third-party integration, Windows and production privacy and load reviews remain unverified.
+
+---
+
+## Original college lab · historical v0.1.0 results
+
+The following measurements cover the legacy college exercise only. They do not measure the general workspace.
+
 **BLOCKED** — the starter raises `NotImplementedError` on every comparable input. The next step is to implement `verify` in [verifier.py](verifier.py) and add one independently authored, previously unseen scenario. No participant code was replaced.
 
 ## Repeatable checks
