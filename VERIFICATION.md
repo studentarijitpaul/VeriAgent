@@ -1,5 +1,13 @@
 # Verification record · 15 December 2026
 
+## Optional local AI
+
+On Linux x86_64 with CPython 3.12.16, the core environment passed 131 tests, including 15 new checks for data validation, model output handling, response masking and UI approval. The 16 original college tests remain skipped. Ruff lint and formatting passed.
+
+A separate CPU environment loaded PyTorch 2.10.0+cpu, Transformers 4.57.6, PEFT 0.18.1 and Accelerate 1.16.0. The offline smoke test updated LoRA weights on a tiny, randomly initialized Qwen2 model, checked unchanged base bytes, reloaded the adapter, performed a warm start and handled an invalid generation. Both synthetic splits validated.
+
+The Colab notebook passed nbformat validation. A local simulation used a trusted source ZIP, substituted local file transfer for Colab, used installed packages and replaced the model download with the miniature model. The simulation trained for 28 updates and verified exported ZIP contents. The GitHub workflow passed YAML parsing and shell syntax checks. Neither cloud environment was run. Full pretrained downloads, GPU and Windows behavior, real draft quality and model accuracy remain unverified. No pretrained adapter is included.
+
 ## Multi-purpose workspace · v0.2.0
 
 A fresh Git archive on Linux x86_64 with CPython 3.12.16 installed 41 packages using the lock. Package versions are unchanged from the original run. After setup, uv ran offline.

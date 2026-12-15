@@ -4,6 +4,10 @@ Check the outputs of an AI agent, script or human against requirements you appro
 
 **Try it in a minute.** The default demo checks release notes and a saved API response. The response returns HTTP 200, but the readiness flag is false. Inspect the inputs, approve the checks and select **Verify outputs**. Switch to **Complete** for a passing example or **Interrupted** for missing evidence.
 
+## Optional local AI
+
+[Train and use a Hugging Face LoRA adapter](training/README.md) on your computer, in [Colab](training/VeriAgent_Colab.ipynb) or with the [manual GitHub Actions workflow](.github/workflows/train.yml). Under **My task → Local AI**, the model proposes editable checks or asks a clarification question. You approve the requirements and the existing verifier decides the result. The base app works without these dependencies.
+
 ## Run the app
 
 From the repository root with [uv](https://docs.astral.sh/uv/) installed, run
@@ -13,7 +17,7 @@ uv sync --locked --group dev
 uv run --locked streamlit run app.py --server.address 127.0.0.1
 ```
 
-Open [localhost](http://127.0.0.1:8501). After installation, add `--offline` after `uv run` to keep uv offline. The CLI and the Python verification library use only the standard library.
+Open [localhost](http://127.0.0.1:8501). After installation, add `--offline` after `uv run` to keep uv offline. The core CLI and verification library use only the standard library. For an environment with the optional model installed, launch with `uv run --no-sync` as described in the training guide.
 
 1. Choose **My task**. Enter supported instructions or paste a JSON contract.
 2. Review the contract, including the expected values, and approve it. Changing rules invalidates approval. Download the contract for repeat runs.
@@ -78,6 +82,7 @@ from pathlib import Path
 from veriagent.contracts import compile_prompt
 from veriagent.tracking import TrackedRun
 
+
 def check_release(approved_digest, save_checkpoint, previous=None):
     plan = compile_prompt(Path("examples/release.txt").read_text(encoding="utf-8"))
     run = TrackedRun(plan, approved=approved_digest, save=save_checkpoint, resume=previous)
@@ -122,4 +127,4 @@ uv run --locked ruff format --check .
 
 See the [verification record](VERIFICATION.md). The general workspace runs independently of the original **College CSV** workspace in the sidebar. That separate exercise still needs the participant's [verify function](verifier.py) and one original test. Its unchanged [benchmark](lab.py) exits 1 until all eight cases match. Run `python lab.py` and `python measure.py` for that exercise only.
 
-The original starter credits ChatGPT for its scaffold, synthetic data, baseline and benchmark. OpenAI Codex prepared the surrounding application, generic checks, tracking integration, tests and documentation. Disclose the actual human and AI contributions before any submission.
+The original starter credits ChatGPT for its scaffold, synthetic data, baseline and benchmark. OpenAI Codex prepared the surrounding application, generic checks, tracking integration, optional AI tools, synthetic training examples, tests and documentation. Disclose the actual human and AI contributions before any submission.
