@@ -1,0 +1,44 @@
+{
+  "clean": [],
+  "reordered": [],
+  "merged_by_name": [
+    [
+      "missing",
+      "003"
+    ]
+  ],
+  "silent_fee_change": [
+    [
+      "changed",
+      "003"
+    ]
+  ],
+  "invented_row": [
+    [
+      "extra",
+      "005"
+    ]
+  ],
+  "same_count_swap": [
+    [
+      "missing",
+      "003"
+    ],
+    [
+      "extra",
+      "005"
+    ]
+  ],
+  "duplicate_left": [
+    [
+      "duplicate",
+      "001"
+    ]
+  ],
+  "blank_fee": [
+    [
+      "changed",
+      "002"
+    ]
+  ]
+}
