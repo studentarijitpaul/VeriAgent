@@ -1,0 +1,330 @@
+{
+  "validation": {
+    "sha256": "3e6417245f4dbc2ce99061428fff4f3165b64b2b6ec9428e2852895a1a5e6524",
+    "counts": {
+      "base": {
+        "total": 8,
+        "valid": 0,
+        "exact": 0,
+        "correct_instructions": 0,
+        "instruction_requests": 6,
+        "asked_on_ambiguous": 0,
+        "ambiguous_requests": 2
+      },
+      "tuned": {
+        "total": 8,
+        "valid": 6,
+        "exact": 3,
+        "correct_instructions": 3,
+        "instruction_requests": 6,
+        "asked_on_ambiguous": 2,
+        "ambiguous_requests": 2
+      }
+    },
+    "examples": [
+      {
+        "request": "The final memo must include Budget and exclude confidential.",
+        "answer": {
+          "instructions": "Include \"Budget\"\nExclude \"confidential\""
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Include \"Budget\"\nExclude \"confidential\""
+          }
+        }
+      },
+      {
+        "request": "The JSON result field must be the string active.",
+        "answer": {
+          "instructions": "Expect /result = \"active\""
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What should the expected value of the JSON result be?"
+          }
+        }
+      },
+      {
+        "request": "Check that the estimate is 5.25 with tolerance 0.02.",
+        "answer": {
+          "instructions": "Target 5.25 +/- 0.02"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        }
+      },
+      {
+        "request": "I expect a CSV with columns name then score and 8 data rows.",
+        "answer": {
+          "instructions": "Table {\"columns\":[\"name\",\"score\"],\"rows\":8}"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Table {\"columns\":[\"name\",\"score\"],\"rows\":8}"
+          }
+        }
+      },
+      {
+        "request": "Accept at least 50% accuracy for ordered labels up, down.",
+        "answer": {
+          "instructions": "Accuracy >= 0.5 against [\"up\",\"down\"]"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Accuracy >= 0.5 against [\"up\",\"down\"]"
+          }
+        }
+      },
+      {
+        "request": "Have a person check if the tone is professional.",
+        "answer": {
+          "instructions": "Review \"Is the tone professional?\""
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        "tuned": {
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        }
+      },
+      {
+        "request": "Check my predictions.",
+        "answer": {
+          "question": "Which reference labels and minimum accuracy should I use?"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What are the expected accuracy and coverage thresholds?"
+          }
+        }
+      },
+      {
+        "request": "Validate the numbers.",
+        "answer": {
+          "question": "What target and tolerance should I check?"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "Which SHA-256 hash should I use?"
+          }
+        }
+      }
+    ]
+  },
+  "probes": {
+    "sha256": "e5dafefb1f324fcdd41df6968a3caca37cfbee6056b5aa304a94155c380a9248",
+    "counts": {
+      "base": {
+        "total": 8,
+        "valid": 0,
+        "exact": 0,
+        "correct_instructions": 0,
+        "instruction_requests": 6,
+        "asked_on_ambiguous": 0,
+        "ambiguous_requests": 2
+      },
+      "tuned": {
+        "total": 8,
+        "valid": 5,
+        "exact": 2,
+        "correct_instructions": 2,
+        "instruction_requests": 6,
+        "asked_on_ambiguous": 1,
+        "ambiguous_requests": 2
+      }
+    },
+    "examples": [
+      {
+        "request": "Confirm that the invoice contains the exact phrase Payment due.",
+        "answer": {
+          "instructions": "Include \"Payment due\""
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Include \"Payment due\""
+          }
+        }
+      },
+      {
+        "request": "Check that the product description is between 25 and 45 words.",
+        "answer": {
+          "instructions": "Use 25 to 45 words"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Use 25 to 45 words"
+          }
+        }
+      },
+      {
+        "request": "The retry count must be exactly 6.",
+        "answer": {
+          "instructions": "Target 6 +/- 0"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        }
+      },
+      {
+        "request": "The API response has to have a boolean field archived equal to false.",
+        "answer": {
+          "instructions": "Expect /archived = false"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Use 20 to 100 words"
+          }
+        }
+      },
+      {
+        "request": "Check a CSV of 12 rows. Its headers must be code, price in that order. Reject blanks in price.",
+        "answer": {
+          "instructions": "Table {\"columns\":[\"code\",\"price\"],\"rows\":12,\"required\":[\"price\"]}"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        },
+        "tuned": {
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        }
+      },
+      {
+        "request": "The reference labels, in order, are hot, cold, hot. Require at least 80 percent accuracy.",
+        "answer": {
+          "instructions": "Accuracy >= 0.8 against [\"hot\",\"cold\",\"hot\"]"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        }
+      },
+      {
+        "request": "Make the description sound better.",
+        "answer": {
+          "question": "What criteria should the description meet?"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Include \"description\""
+          }
+        }
+      },
+      {
+        "request": "Tell me if this JSON is correct.",
+        "answer": {
+          "question": "Which fields and values do you expect?"
+        },
+        "base": {
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        "tuned": {
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "Is there an example of what kind of data should be included?"
+          }
+        }
+      }
+    ]
+  }
+}

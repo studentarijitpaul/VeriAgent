@@ -1,0 +1,8 @@
+{"request": "Confirm that the invoice contains the exact phrase Payment due.", "answer": {"instructions": "Include \"Payment due\""}}
+{"request": "Check that the product description is between 25 and 45 words.", "answer": {"instructions": "Use 25 to 45 words"}}
+{"request": "The retry count must be exactly 6.", "answer": {"instructions": "Target 6 +/- 0"}}
+{"request": "The API response has to have a boolean field archived equal to false.", "answer": {"instructions": "Expect /archived = false"}}
+{"request": "Check a CSV of 12 rows. Its headers must be code, price in that order. Reject blanks in price.", "answer": {"instructions": "Table {\"columns\":[\"code\",\"price\"],\"rows\":12,\"required\":[\"price\"]}"}}
+{"request": "The reference labels, in order, are hot, cold, hot. Require at least 80 percent accuracy.", "answer": {"instructions": "Accuracy >= 0.8 against [\"hot\",\"cold\",\"hot\"]"}}
+{"request": "Make the description sound better.", "answer": {"question": "What criteria should the description meet?"}}
+{"request": "Tell me if this JSON is correct.", "answer": {"question": "Which fields and values do you expect?"}}

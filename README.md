@@ -6,6 +6,8 @@ Check the outputs of an AI agent, script or human against requirements you appro
 
 ## Optional local AI
 
+[Use the trained Qwen2.5-0.5B adapter](adapters/qwen2.5-0.5b-v1/README.md) to try local drafting without training a model. Download the matching base weights once. The adapter is experimental and its proposed checks require review.
+
 [Train and use a Hugging Face LoRA adapter](training/README.md) on your computer, in [Colab](training/VeriAgent_Colab.ipynb) or with the [manual GitHub Actions workflow](.github/workflows/train.yml). Under **My task → Local AI**, the model proposes editable checks or asks a clarification question. You approve the requirements and the existing verifier decides the result. The base app works without these dependencies.
 
 ## Run the app
