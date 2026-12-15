@@ -82,3 +82,23 @@ def test_swap_evidence_then_reset():
     assert any("EXTRA" in t.value and "005" in t.value for t in app.text)
     app.button[1].click().run()
     assert not app.download_button and not app.error
+
+
+def test_real_sample_reports():
+    """Use the installed participant function, including its pending state."""
+    import streamlit as st
+
+    from veriagent.run import run
+
+    app = open_app()
+    for case in app.selectbox[0].options:
+        app.selectbox[0].select(case).run()
+        assert not app.download_button
+        with patch.object(st, "download_button", wraps=st.download_button) as download:
+            app.button[0].click().run()
+        expected = run(
+            SRC, (ROOT / "cases" / f"{case}.csv").read_bytes(), mode="synthetic_sample"
+        )
+        assert download.call_args.args[1] == expected.export()
+        assert json.loads(app.session_state.payload)["verdict"] == expected.verdict
+        assert not app.exception
