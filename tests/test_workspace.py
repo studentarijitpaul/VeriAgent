@@ -85,3 +85,37 @@ def test_custom_json_and_reset_between_pages():
     assert not app.download_button and not app.success
     app.selectbox(key="workspace").select("Task verification").run()
     assert not app.success and not app.checkbox[0].value
+
+
+def test_optional_model_requires_fresh_approval(monkeypatch):
+    from veriagent.ai import model
+
+    proposals = iter([{"question": "Which target?"}, {"instructions": "Target 7 +/- 0"}])
+    monkeypatch.setattr(model, "draft", lambda *_: next(proposals))
+    app = open_app().radio(key="task_source").set_value("My task").run()
+    app.radio(key="task_style").set_value("Local AI").run()
+    assert not app.checkbox and not app.file_uploader
+    app.text_area(key="task_request").set_value("Check a value").run()
+    app.button[0].click().run()
+    assert any(t.value == "Which target?" for t in app.text)
+    assert not app.checkbox
+    app.text_area(key="task_request").set_value("It must be exactly 7").run()
+    app.button[0].click().run()
+    assert not app.checkbox[0].value and app.button[1].disabled
+    app.checkbox[0].check().run()
+    app.text_area(key="task_edit").set_value("Target 8 +/- 0").run()
+    assert not app.checkbox[0].value
+    app.checkbox[0].check().run()
+    app.text_area(key="task_request").set_value("Never mind").run()
+    assert not app.checkbox and not app.file_uploader and not app.download_button
+
+
+def test_model_missing_manual_still_available(monkeypatch, tmp_path):
+    monkeypatch.setenv("VERIAGENT_BASE", str(tmp_path))
+    app = open_app().radio(key="task_source").set_value("My task").run()
+    app.radio(key="task_style").set_value("Local AI").run()
+    app.text_area(key="task_request").set_value("Check my release").run()
+    app.button[0].click().run()
+    assert "missing" in app.warning[0].value and not app.exception
+    app.radio(key="task_style").set_value("Instructions").run()
+    assert app.checkbox and not app.exception

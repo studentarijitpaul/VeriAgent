@@ -1,10 +1,12 @@
 """Local task workspace. Only session state and explicit downloads retain results."""
 
 import json
+import os
 from pathlib import Path
 
 import streamlit as st
 
+from .ai import model
 from .contracts import Clarify, compile_prompt, encode, fingerprint, read_plan
 from .plugins import PLUGINS, Invalid, digest
 from .workflow import STATES, check_inputs, checkpoint, restore, verify_task
@@ -96,6 +98,52 @@ def sample():
     return compile_prompt(prompt), inputs, execution
 
 
+def clear_proposal():
+    discard()
+    for name in list(st.session_state):
+        if name in {"task_proposal", "task_edit"} or name.startswith("task_approve_"):
+            st.session_state.pop(name, None)
+
+
+def propose():
+    st.caption(
+        "Only your request goes to the local model. Review every value and add any missing requirements before approving."
+    )
+    text = st.text_area(
+        "Describe the result you want",
+        key="task_request",
+        height=100,
+        placeholder="The release note needs 30 to 60 words and must mention Rollback.",
+        max_chars=2048,
+        on_change=clear_proposal,
+    )
+    if st.button("Draft checks", disabled=not text.strip(), on_click=clear_proposal):
+        base = Path(os.environ.get("VERIAGENT_BASE", str(model.BASE)))
+        adapter = os.environ.get("VERIAGENT_ADAPTER")
+        try:
+            with st.spinner("Drafting checks on this machine…"):
+                st.session_state.task_proposal = model.draft(
+                    text, base, Path(adapter) if adapter else None
+                )
+        except Invalid as exc:
+            st.warning(str(exc))
+            st.caption("Use Instructions or Contract JSON to continue without a model.")
+    proposal = st.session_state.get("task_proposal")
+    if not proposal:
+        return None
+    if "question" in proposal:
+        st.warning("NEEDS_CLARIFICATION · Update your request and draft again.")
+        st.text(proposal["question"])
+        return None
+    edited = st.text_area(
+        "Review and edit proposed checks",
+        value=proposal["instructions"],
+        key="task_edit",
+        on_change=discard,
+    )
+    return compile_prompt(edited)
+
+
 def draft():
     with st.expander("Supported instructions and examples"):
         st.write(
@@ -107,11 +155,13 @@ def draft():
         )
     style = st.radio(
         "Define checks",
-        ["Instructions", "Contract JSON"],
+        ["Instructions", "Contract JSON", "Local AI"],
         horizontal=True,
         key="task_style",
-        on_change=discard,
+        on_change=clear_proposal,
     )
+    if style == "Local AI":
+        return propose()
     if style == "Instructions":
         prompt = st.text_area(
             "Instructions", value=RELEASE, height=160, key="task_prompt", on_change=discard
@@ -217,6 +267,8 @@ def workspace():
     with st.container(border=True):
         if custom:
             plan = draft()
+            if plan is None:
+                return
         else:
             plan, inputs, execution = sample()
         key = fingerprint(plan)
