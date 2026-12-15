@@ -11,6 +11,7 @@ SRC = (ROOT / "source.csv").read_bytes()
 
 def open_app():
     app = AppTest.from_file(str(ROOT / "app.py")).run()
+    app.selectbox(key="workspace").select("College CSV").run()
     assert not app.exception and not app.error
     return app
 

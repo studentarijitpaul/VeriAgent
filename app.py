@@ -8,6 +8,7 @@ import streamlit as st
 from veriagent.inputs import MAX_BYTES
 from veriagent.report import Report
 from veriagent.run import run
+from veriagent.workspace import render, reset_task
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = (
@@ -156,8 +157,7 @@ def display(r: Report):
     )
 
 
-def main():
-    st.set_page_config(page_title="VeriAgent · CSV verification", layout="centered")
+def college():
     st.title("VeriAgent")
     st.caption("LOCAL CSV VERIFICATION   /   college-dedup/v1")
     st.subheader("Did every college survive deduplication?")
@@ -183,8 +183,25 @@ def main():
     )
 
 
+def switch():
+    reset()
+    reset_task()
+
+
+def main():
+    st.set_page_config(page_title="VeriAgent · Task verification", layout="centered")
+    page = st.sidebar.selectbox(
+        "Workspace", ["Task verification", "College CSV"], key="workspace", on_change=switch
+    )
+    if page == "College CSV":
+        college()
+    else:
+        render()
+
+
 try:
     main()
 except Exception:  # noqa: BLE001 - keep input and rendering failures private
     clear()
+    st.session_state.pop("task_report", None)
     st.error("ERROR · Unable to complete this run. Check both files and try again.")
