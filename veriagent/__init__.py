@@ -1,1 +1,1 @@
-"""Local CSV verification for college-dedup/v1."""
+"""Offline verification of task contracts and submitted artifacts."""

@@ -10,3 +10,5 @@ __pycache__/
 !source.csv
 !cases/*.csv
 veriagent-report*.json
+veriagent-checkpoint*.json
+veriagent-contract*.json

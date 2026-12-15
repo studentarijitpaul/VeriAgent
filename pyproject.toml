@@ -1,7 +1,7 @@
 [project]
 name = "veriagent"
-version = "0.1.0"
-description = "Local evidence for college CSV deduplication checks"
+version = "0.2.0"
+description = "Offline multi-step verification of task outputs and evidence"
 requires-python = ">=3.12,<3.13"
 dependencies = ["streamlit"]
 
