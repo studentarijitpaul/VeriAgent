@@ -1,0 +1,57 @@
+name: Train VeriAgent adapter
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: CPU training budget on the bundled synthetic data
+        type: choice
+        options:
+          - "2"
+          - "8"
+          - "28"
+        default: "2"
+        required: true
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Validate bundled examples
+        run: python -m veriagent.ai check
+      - name: Prepare CPU dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
+          python -m pip install -r training/requirements.txt
+          python -m veriagent.ai doctor
+          python -m training.smoke
+      - name: Download public Qwen 0.5B
+        run: python -m veriagent.ai download
+      - name: Train LoRA on CPU
+        env:
+          UPDATES: ${{ inputs.steps }}
+          HF_HUB_OFFLINE: "1"
+        run: |
+          case "$UPDATES" in 2|8|28) ;; *) exit 2 ;; esac
+          python -m veriagent.ai train --device cpu --max-steps "$UPDATES" --out runs/github
+      - uses: actions/upload-artifact@v7
+        with:
+          name: veriagent-cpu-adapter
+          path: |
+            runs/github/epoch-1/adapter_config.json
+            runs/github/epoch-1/adapter_model.safetensors
+            runs/github/epoch-1/metrics.json
+            runs/github/epoch-1/identity.json
+          if-no-files-found: error
+          retention-days: 7
