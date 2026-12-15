@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.hypothesis/
+.pytest_cache/
+.streamlit/secrets.toml
+.env*
+*.csv
+!source.csv
+!cases/*.csv
+veriagent-report*.json
