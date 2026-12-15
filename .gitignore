@@ -12,3 +12,17 @@ __pycache__/
 veriagent-report*.json
 veriagent-checkpoint*.json
 veriagent-contract*.json
+
+# Local models, private examples and training outputs
+models/
+runs/
+training/private/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.jsonl
+!training/train.jsonl
+!training/validation.jsonl
+.ipynb_checkpoints/

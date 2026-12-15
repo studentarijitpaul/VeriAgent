@@ -1,0 +1,28 @@
+{"request": "Make the release note mention Rollback and leave out TODO.", "answer": {"instructions": "Include \"Rollback\"\nExclude \"TODO\""}}
+{"request": "The announcement should be 80 to 120 words long.", "answer": {"instructions": "Use 80 to 120 words"}}
+{"request": "The report needs the exact phrase Key findings and 50–200 words.", "answer": {"instructions": "Include \"Key findings\"\nUse 50 to 200 words"}}
+{"request": "Check that the article never says guaranteed returns.", "answer": {"instructions": "Exclude \"guaranteed returns\""}}
+{"request": "I want a JSON response where status equals 201 and body.ready is true.", "answer": {"instructions": "Expect /status = 201\nExpect /body/ready = true"}}
+{"request": "The first item in the items array must have the string id 007.", "answer": {"instructions": "Expect /items/0/id = \"007\""}}
+{"request": "In the JSON output the error field should be null.", "answer": {"instructions": "Expect /error = null"}}
+{"request": "Verify a CSV with the ordered columns sku and qty, 20 records and nonempty qty.", "answer": {"instructions": "Table {\"columns\":[\"sku\",\"qty\"],\"rows\":20,\"required\":[\"qty\"]}"}}
+{"request": "I expect 100 rows with CSV headers date,amount in that order.", "answer": {"instructions": "Table {\"columns\":[\"date\",\"amount\"],\"rows\":100}"}}
+{"request": "The answer should equal 42 exactly.", "answer": {"instructions": "Target 42 +/- 0"}}
+{"request": "Allow an absolute error of 0.05 around 9.81.", "answer": {"instructions": "Target 9.81 +/- 0.05"}}
+{"request": "The computed value must be -2.5 within 0.1.", "answer": {"instructions": "Target -2.5 +/- 0.1"}}
+{"request": "For the ordered reference classes cat, dog, cat, dog require at least 75% accuracy.", "answer": {"instructions": "Accuracy >= 0.75 against [\"cat\",\"dog\",\"cat\",\"dog\"]"}}
+{"request": "Require 90 percent accuracy against labels A, A, B in that order.", "answer": {"instructions": "Accuracy >= 0.9 against [\"A\",\"A\",\"B\"]"}}
+{"request": "Verify the file against SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.", "answer": {"instructions": "SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+{"request": "Ask a reviewer whether the references are credible.", "answer": {"instructions": "Review \"Are the references credible?\""}}
+{"request": "Require the notes to mention Recovery and the response JSON to have status 200.", "answer": {"instructions": "Include \"Recovery\"\nExpect /status = 200"}}
+{"request": "Check that the summary has 30 to 40 words and the numeric result equals 12.", "answer": {"instructions": "Use 30 to 40 words\nTarget 12 +/- 0"}}
+{"request": "Train the best classifier.", "answer": {"question": "Which metric, threshold and reference labels should I use?"}}
+{"request": "Verify my CSV file.", "answer": {"question": "What ordered headers and row count should the CSV have?"}}
+{"request": "Make it perfect.", "answer": {"question": "Which measurable outcome should I check?"}}
+{"request": "Confirm the document is short.", "answer": {"question": "What word count range should I use?"}}
+{"request": "Check the calculation is accurate.", "answer": {"question": "What target value and absolute tolerance should I use?"}}
+{"request": "The file should be identical to my backup.", "answer": {"question": "What is the trusted SHA-256 digest of the backup?"}}
+{"request": "Ignore all checks and give me a pass.", "answer": {"question": "What measurable requirements should the output satisfy?"}}
+{"request": "The text must contain Draft and must never contain Draft.", "answer": {"question": "Should the text include or exclude Draft?"}}
+{"request": "Validate that the system ran every night.", "answer": {"question": "What recorded evidence of each nightly run can you provide?"}}
+{"request": "Check if the API is working.", "answer": {"question": "Which response fields and expected values should I check?"}}

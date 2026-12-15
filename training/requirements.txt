@@ -1,0 +1,4 @@
+# Install a PyTorch build appropriate for your hardware first.
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.16.0

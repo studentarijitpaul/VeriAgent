@@ -1,0 +1,8 @@
+{"request": "The final memo must include Budget and exclude confidential.", "answer": {"instructions": "Include \"Budget\"\nExclude \"confidential\""}}
+{"request": "The JSON result field must be the string active.", "answer": {"instructions": "Expect /result = \"active\""}}
+{"request": "Check that the estimate is 5.25 with tolerance 0.02.", "answer": {"instructions": "Target 5.25 +/- 0.02"}}
+{"request": "I expect a CSV with columns name then score and 8 data rows.", "answer": {"instructions": "Table {\"columns\":[\"name\",\"score\"],\"rows\":8}"}}
+{"request": "Accept at least 50% accuracy for ordered labels up, down.", "answer": {"instructions": "Accuracy >= 0.5 against [\"up\",\"down\"]"}}
+{"request": "Have a person check if the tone is professional.", "answer": {"instructions": "Review \"Is the tone professional?\""}}
+{"request": "Check my predictions.", "answer": {"question": "Which reference labels and minimum accuracy should I use?"}}
+{"request": "Validate the numbers.", "answer": {"question": "What target and tolerance should I check?"}}
