@@ -1,0 +1,24 @@
+{"request":"The press release must use the phrase \"Investor day\".","answer":{"instructions":"Include \"Investor day\""}}
+{"request":"Reject a draft that mentions \"coming soon\".","answer":{"instructions":"Exclude \"coming soon\""}}
+{"request":"The faculty profile needs 70 to 95 words.","answer":{"instructions":"Use 70 to 95 words"}}
+{"request":"Keep the newsletter between 95 and 135 words and include \"Events\".","answer":{"instructions":"Include \"Events\"\nUse 95 to 135 words"}}
+{"request":"Verify that the JSON flag cancelled is true.","answer":{"instructions":"Expect /cancelled = true"}}
+{"request":"JSON requires the account field to be the string 004.","answer":{"instructions":"Expect /account = \"004\""}}
+{"request":"The response field owner.name in the nested JSON should equal \"Sam\".","answer":{"instructions":"Expect /owner/name = \"Sam\""}}
+{"request":"Check JSON fields ok = false and attempts = 4.","answer":{"instructions":"Expect /ok = false\nExpect /attempts = 4"}}
+{"request":"Expect 48 data records in a CSV with headers building, floor in order.","answer":{"instructions":"Table {\"columns\":[\"building\",\"floor\"],\"rows\":48}"}}
+{"request":"The project CSV contains 6 rows. It has columns key, title, cost. The title field cannot be empty.","answer":{"instructions":"Table {\"columns\":[\"key\",\"title\",\"cost\"],\"rows\":6,\"required\":[\"title\"]}"}}
+{"request":"Verify a CSV with columns artist and song in that order, 11 rows, both columns required.","answer":{"instructions":"Table {\"columns\":[\"artist\",\"song\"],\"rows\":11,\"required\":[\"artist\",\"song\"]}"}}
+{"request":"The numerical result must equal 800 exactly.","answer":{"instructions":"Target 800 +/- 0"}}
+{"request":"Use a tolerance of 0.01 for the value -0.86.","answer":{"instructions":"Target -0.86 +/- 0.01"}}
+{"request":"A distance of 57 plus or minus 3 is acceptable.","answer":{"instructions":"Target 57 +/- 3"}}
+{"request":"Require minimum accuracy of 80% for the ordered classes P, P, Q, Q, P.","answer":{"instructions":"Accuracy >= 0.8 against [\"P\",\"P\",\"Q\",\"Q\",\"P\"]"}}
+{"request":"Using actual labels [\"wet\",\"dry\"] check accuracy of at least 0.7.","answer":{"instructions":"Accuracy >= 0.7 against [\"wet\",\"dry\"]"}}
+{"request":"Match the PDF file to the SHA-256 hash afc3bb95954b7f97c4c9c8e125de696996296f0d7294d51049118daea6be4008","answer":{"instructions":"SHA256 afc3bb95954b7f97c4c9c8e125de696996296f0d7294d51049118daea6be4008"}}
+{"request":"Ask a human reviewer \"Does the design suit the audience?\"","answer":{"instructions":"Review \"Does the design suit the audience?\""}}
+{"request":"The message should include \"Delay\". The JSON status must be 503.","answer":{"instructions":"Include \"Delay\"\nExpect /status = 503"}}
+{"request":"Require a headline of 4 to 9 words and an independent count of exactly 80.","answer":{"instructions":"Use 4 to 9 words\nTarget 80 +/- 0"}}
+{"request":"Can you check the integrity of my export?","answer":{"question":"Which reference and integrity criteria should I use?"}}
+{"request":"Tell me whether my model is accurate enough.","answer":{"question":"What metric, minimum score and reference labels should I use?"}}
+{"request":"This text should be concise.","answer":{"question":"What word count range should I apply?"}}
+{"request":"Check the service response.","answer":{"question":"What response fields and values are expected?"}}

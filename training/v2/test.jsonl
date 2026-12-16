@@ -1,0 +1,24 @@
+{"request":"The handover memo needs the literal phrase \"Open tickets\".","answer":{"instructions":"Include \"Open tickets\""}}
+{"request":"Reject any newsletter containing the phrase double your money.","answer":{"instructions":"Exclude \"double your money\""}}
+{"request":"Keep the museum label between 35 and 55 words.","answer":{"instructions":"Use 35 to 55 words"}}
+{"request":"In the service bulletin include \"Maintenance window\" and leave out \"Internal only\".","answer":{"instructions":"Include \"Maintenance window\"\nExclude \"Internal only\""}}
+{"request":"The shipment JSON should say delivered is false.","answer":{"instructions":"Expect /delivered = false"}}
+{"request":"Check that the first entry of the JSON array parcels has tracking_id set to the string 0093.","answer":{"instructions":"Expect /parcels/0/tracking_id = \"0093\""}}
+{"request":"Verify the response JSON. Its code must be 202 and its queued flag must be true.","answer":{"instructions":"Expect /code = 202\nExpect /queued = true"}}
+{"request":"In the backup manifest JSON, last_error must be null.","answer":{"instructions":"Expect /last_error = null"}}
+{"request":"Validate a CSV containing exactly 17 book records with headers isbn, shelf in that order. No isbn may be blank.","answer":{"instructions":"Table {\"columns\":[\"isbn\",\"shelf\"],\"rows\":17,\"required\":[\"isbn\"]}"}}
+{"request":"The sensor export needs 240 CSV rows under the ordered headings timestamp, node, value.","answer":{"instructions":"Table {\"columns\":[\"timestamp\",\"node\",\"value\"],\"rows\":240}"}}
+{"request":"I need a CSV with fields route then stops, 9 data rows and both fields filled in.","answer":{"instructions":"Table {\"columns\":[\"route\",\"stops\"],\"rows\":9,\"required\":[\"route\",\"stops\"]}"}}
+{"request":"The reported attendance count should be precisely 317.","answer":{"instructions":"Target 317 +/- 0"}}
+{"request":"Check for a mean score of 7.25 with an absolute tolerance of 0.03.","answer":{"instructions":"Target 7.25 +/- 0.03"}}
+{"request":"Accept a temperature reading no further than 0.4 from -6.5.","answer":{"instructions":"Target -6.5 +/- 0.4"}}
+{"request":"For the classifier, the true labels in order are fox, owl, owl, fox. Require 75% accuracy or better.","answer":{"instructions":"Accuracy >= 0.75 against [\"fox\",\"owl\",\"owl\",\"fox\"]"}}
+{"request":"Check the predictions against [\"late\",\"early\",\"late\"] and require minimum accuracy 0.9.","answer":{"instructions":"Accuracy >= 0.9 against [\"late\",\"early\",\"late\"]"}}
+{"request":"Use this trusted SHA-256 to verify the field notes file: a0201f5ab165ffc2e853e5421a730619248a40eb5463670cf03da8de1077df37","answer":{"instructions":"SHA256 a0201f5ab165ffc2e853e5421a730619248a40eb5463670cf03da8de1077df37"}}
+{"request":"Send this to a reviewer with the question \"Does the translation preserve the humor?\"","answer":{"instructions":"Review \"Does the translation preserve the humor?\""}}
+{"request":"Request a manual assessment: \"Is the proposed logo legible at small sizes?\"","answer":{"instructions":"Review \"Is the proposed logo legible at small sizes?\""}}
+{"request":"The notice must contain \"Downtime\" and the JSON field online must equal false.","answer":{"instructions":"Include \"Downtime\"\nExpect /online = false"}}
+{"request":"Check a 12 to 18 word caption and a separate numeric answer of exactly 63.","answer":{"instructions":"Use 12 to 18 words\nTarget 63 +/- 0"}}
+{"request":"Make sure this recommendation engine is good enough.","answer":{"question":"What metric, minimum score and reference data should I use?"}}
+{"request":"Check that the archive is unchanged.","answer":{"question":"What is the trusted SHA-256 digest of the original archive?"}}
+{"request":"Require at least 65 words but allow at most 30.","answer":{"question":"Which word count range should I use?"}}

@@ -26,3 +26,6 @@ training/private/
 !training/train.jsonl
 !training/validation.jsonl
 .ipynb_checkpoints/
+!training/v2/train.jsonl
+!training/v2/validation.jsonl
+!training/v2/test.jsonl

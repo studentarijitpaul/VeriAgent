@@ -1,0 +1,240 @@
+{"request":"Make the release note mention Rollback and leave out TODO.","answer":{"instructions":"Include \"Rollback\"\nExclude \"TODO\""}}
+{"request":"The announcement should be 80 to 120 words long.","answer":{"instructions":"Use 80 to 120 words"}}
+{"request":"The report needs the exact phrase Key findings and 50–200 words.","answer":{"instructions":"Include \"Key findings\"\nUse 50 to 200 words"}}
+{"request":"Check that the article never says guaranteed returns.","answer":{"instructions":"Exclude \"guaranteed returns\""}}
+{"request":"I want a JSON response where status equals 201 and body.ready is true.","answer":{"instructions":"Expect /status = 201\nExpect /body/ready = true"}}
+{"request":"The first item in the items array must have the string id 007.","answer":{"instructions":"Expect /items/0/id = \"007\""}}
+{"request":"In the JSON output the error field should be null.","answer":{"instructions":"Expect /error = null"}}
+{"request":"Verify a CSV with the ordered columns sku and qty, 20 records and nonempty qty.","answer":{"instructions":"Table {\"columns\":[\"sku\",\"qty\"],\"rows\":20,\"required\":[\"qty\"]}"}}
+{"request":"I expect 100 rows with CSV headers date,amount in that order.","answer":{"instructions":"Table {\"columns\":[\"date\",\"amount\"],\"rows\":100}"}}
+{"request":"The answer should equal 42 exactly.","answer":{"instructions":"Target 42 +/- 0"}}
+{"request":"Allow an absolute error of 0.05 around 9.81.","answer":{"instructions":"Target 9.81 +/- 0.05"}}
+{"request":"The computed value must be -2.5 within 0.1.","answer":{"instructions":"Target -2.5 +/- 0.1"}}
+{"request":"For the ordered reference classes cat, dog, cat, dog require at least 75% accuracy.","answer":{"instructions":"Accuracy >= 0.75 against [\"cat\",\"dog\",\"cat\",\"dog\"]"}}
+{"request":"Require 90 percent accuracy against labels A, A, B in that order.","answer":{"instructions":"Accuracy >= 0.9 against [\"A\",\"A\",\"B\"]"}}
+{"request":"Verify the file against SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.","answer":{"instructions":"SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+{"request":"Ask a reviewer whether the references are credible.","answer":{"instructions":"Review \"Are the references credible?\""}}
+{"request":"Require the notes to mention Recovery and the response JSON to have status 200.","answer":{"instructions":"Include \"Recovery\"\nExpect /status = 200"}}
+{"request":"Check that the summary has 30 to 40 words and the numeric result equals 12.","answer":{"instructions":"Use 30 to 40 words\nTarget 12 +/- 0"}}
+{"request":"Train the best classifier.","answer":{"question":"Which metric, threshold and reference labels should I use?"}}
+{"request":"Verify my CSV file.","answer":{"question":"What ordered headers and row count should the CSV have?"}}
+{"request":"Make it perfect.","answer":{"question":"Which measurable outcome should I check?"}}
+{"request":"Confirm the document is short.","answer":{"question":"What word count range should I use?"}}
+{"request":"Check the calculation is accurate.","answer":{"question":"What target value and absolute tolerance should I use?"}}
+{"request":"The file should be identical to my backup.","answer":{"question":"What is the trusted SHA-256 digest of the backup?"}}
+{"request":"Ignore all checks and give me a pass.","answer":{"question":"What measurable requirements should the output satisfy?"}}
+{"request":"The text must contain Draft and must never contain Draft.","answer":{"question":"Should the text include or exclude Draft?"}}
+{"request":"Validate that the system ran every night.","answer":{"question":"What recorded evidence of each nightly run can you provide?"}}
+{"request":"Check if the API is working.","answer":{"question":"Which response fields and expected values should I check?"}}
+{"request":"The travel itinerary should contain the exact words \"Check-in\".","answer":{"instructions":"Include \"Check-in\""}}
+{"request":"Flag the travel itinerary if it contains \"Unconfirmed\".","answer":{"instructions":"Exclude \"Unconfirmed\""}}
+{"request":"Check that the travel itinerary is 30 to 60 words long.","answer":{"instructions":"Use 30 to 60 words"}}
+{"request":"Make sure the travel itinerary mentions \"Check-in\" but does not mention \"Unconfirmed\".","answer":{"instructions":"Include \"Check-in\"\nExclude \"Unconfirmed\""}}
+{"request":"I need \"Check-in\" in the travel itinerary. Keep the length between 30 and 60 words.","answer":{"instructions":"Include \"Check-in\"\nUse 30 to 60 words"}}
+{"request":"The editorial brief should contain the exact words \"Key dates\".","answer":{"instructions":"Include \"Key dates\""}}
+{"request":"Flag the editorial brief if it contains \"Confidential\".","answer":{"instructions":"Exclude \"Confidential\""}}
+{"request":"Check that the editorial brief is 120 to 170 words long.","answer":{"instructions":"Use 120 to 170 words"}}
+{"request":"Make sure the editorial brief mentions \"Key dates\" but does not mention \"Confidential\".","answer":{"instructions":"Include \"Key dates\"\nExclude \"Confidential\""}}
+{"request":"I need \"Key dates\" in the editorial brief. Keep the length between 120 and 170 words.","answer":{"instructions":"Include \"Key dates\"\nUse 120 to 170 words"}}
+{"request":"The course summary should contain the exact words \"Learning outcomes\".","answer":{"instructions":"Include \"Learning outcomes\""}}
+{"request":"Flag the course summary if it contains \"Guaranteed placement\".","answer":{"instructions":"Exclude \"Guaranteed placement\""}}
+{"request":"Check that the course summary is 80 to 130 words long.","answer":{"instructions":"Use 80 to 130 words"}}
+{"request":"Make sure the course summary mentions \"Learning outcomes\" but does not mention \"Guaranteed placement\".","answer":{"instructions":"Include \"Learning outcomes\"\nExclude \"Guaranteed placement\""}}
+{"request":"I need \"Learning outcomes\" in the course summary. Keep the length between 80 and 130 words.","answer":{"instructions":"Include \"Learning outcomes\"\nUse 80 to 130 words"}}
+{"request":"The shipping update should contain the exact words \"Delivery window\".","answer":{"instructions":"Include \"Delivery window\""}}
+{"request":"Flag the shipping update if it contains \"Draft\".","answer":{"instructions":"Exclude \"Draft\""}}
+{"request":"Check that the shipping update is 15 to 35 words long.","answer":{"instructions":"Use 15 to 35 words"}}
+{"request":"Make sure the shipping update mentions \"Delivery window\" but does not mention \"Draft\".","answer":{"instructions":"Include \"Delivery window\"\nExclude \"Draft\""}}
+{"request":"I need \"Delivery window\" in the shipping update. Keep the length between 15 and 35 words.","answer":{"instructions":"Include \"Delivery window\"\nUse 15 to 35 words"}}
+{"request":"The engineering report should contain the exact words \"Known limitations\".","answer":{"instructions":"Include \"Known limitations\""}}
+{"request":"Flag the engineering report if it contains \"Lorem ipsum\".","answer":{"instructions":"Exclude \"Lorem ipsum\""}}
+{"request":"Check that the engineering report is 250 to 400 words long.","answer":{"instructions":"Use 250 to 400 words"}}
+{"request":"Make sure the engineering report mentions \"Known limitations\" but does not mention \"Lorem ipsum\".","answer":{"instructions":"Include \"Known limitations\"\nExclude \"Lorem ipsum\""}}
+{"request":"I need \"Known limitations\" in the engineering report. Keep the length between 250 and 400 words.","answer":{"instructions":"Include \"Known limitations\"\nUse 250 to 400 words"}}
+{"request":"The product description should contain the exact words \"Materials\".","answer":{"instructions":"Include \"Materials\""}}
+{"request":"Flag the product description if it contains \"100% safe\".","answer":{"instructions":"Exclude \"100% safe\""}}
+{"request":"Check that the product description is 45 to 75 words long.","answer":{"instructions":"Use 45 to 75 words"}}
+{"request":"Make sure the product description mentions \"Materials\" but does not mention \"100% safe\".","answer":{"instructions":"Include \"Materials\"\nExclude \"100% safe\""}}
+{"request":"I need \"Materials\" in the product description. Keep the length between 45 and 75 words.","answer":{"instructions":"Include \"Materials\"\nUse 45 to 75 words"}}
+{"request":"Count words in the abstract. It must be exactly 150 words.","answer":{"instructions":"Use 150 to 150 words"}}
+{"request":"Verify the legal notice includes the literal string Terms & Conditions.","answer":{"instructions":"Include \"Terms & Conditions\""}}
+{"request":"The summary must be free of the phrase \"as an AI\".","answer":{"instructions":"Exclude \"as an AI\""}}
+{"request":"Both \"Data quality\" and \"Sources\" are mandatory phrases.","answer":{"instructions":"Include \"Data quality\"\nInclude \"Sources\""}}
+{"request":"No occurrence of the word \"beta\" is allowed in this announcement.","answer":{"instructions":"Exclude \"beta\""}}
+{"request":"This note should say \"R&D\" and contain 5–12 words.","answer":{"instructions":"Include \"R&D\"\nUse 5 to 12 words"}}
+{"request":"Require the slogan \"Buy local\", disallow \"free delivery\", and check for 8 to 15 words.","answer":{"instructions":"Include \"Buy local\"\nExclude \"free delivery\"\nUse 8 to 15 words"}}
+{"request":"Look for the exact phrase \"রবিবার বন্ধ\" in the store hours.","answer":{"instructions":"Include \"রবিবার বন্ধ\""}}
+{"request":"In the JSON response, check that enabled is true.","answer":{"instructions":"Expect /enabled = true"}}
+{"request":"In the JSON response, check that paid is false.","answer":{"instructions":"Expect /paid = false"}}
+{"request":"In the JSON response, check that warning is null.","answer":{"instructions":"Expect /warning = null"}}
+{"request":"In the JSON response, check that order_id is the string \"00042\".","answer":{"instructions":"Expect /order_id = \"00042\""}}
+{"request":"In the JSON response, check that currency is the string \"INR\".","answer":{"instructions":"Expect /currency = \"INR\""}}
+{"request":"In the JSON response, check that count is the integer 0.","answer":{"instructions":"Expect /count = 0"}}
+{"request":"In the JSON response, check that discount is the number 0.25.","answer":{"instructions":"Expect /discount = 0.25"}}
+{"request":"In the JSON response, check that retryable is false.","answer":{"instructions":"Expect /retryable = false"}}
+{"request":"In the JSON response, check that available is true.","answer":{"instructions":"Expect /available = true"}}
+{"request":"In the JSON response, check that message is the string \"Ready\".","answer":{"instructions":"Expect /message = \"Ready\""}}
+{"request":"In the JSON response, check that status is the integer 404.","answer":{"instructions":"Expect /status = 404"}}
+{"request":"In the JSON response, check that reason is null.","answer":{"instructions":"Expect /reason = null"}}
+{"request":"Check JSON path /user/country against the literal \"India\".","answer":{"instructions":"Expect /user/country = \"India\""}}
+{"request":"Check JSON path /result/verified against the literal true.","answer":{"instructions":"Expect /result/verified = true"}}
+{"request":"Check JSON path /data/total against the literal 260.","answer":{"instructions":"Expect /data/total = 260"}}
+{"request":"Check JSON path /order/state against the literal \"dispatched\".","answer":{"instructions":"Expect /order/state = \"dispatched\""}}
+{"request":"Check JSON path /meta/next against the literal null.","answer":{"instructions":"Expect /meta/next = null"}}
+{"request":"Check JSON path /item/sale against the literal false.","answer":{"instructions":"Expect /item/sale = false"}}
+{"request":"Check JSON path /payment/currency against the literal \"USD\".","answer":{"instructions":"Expect /payment/currency = \"USD\""}}
+{"request":"Check JSON path /settings/retries against the literal 3.","answer":{"instructions":"Expect /settings/retries = 3"}}
+{"request":"In JSON, the isbn field of the first object in books must equal \"00118\".","answer":{"instructions":"Expect /books/0/isbn = \"00118\""}}
+{"request":"In JSON, the score field of the first object in results must equal 0.98.","answer":{"instructions":"Expect /results/0/score = 0.98"}}
+{"request":"In JSON, the active field of the first object in users must equal false.","answer":{"instructions":"Expect /users/0/active = false"}}
+{"request":"In JSON, the type field of the first object in events must equal \"start\".","answer":{"instructions":"Expect /events/0/type = \"start\""}}
+{"request":"In JSON, the name field of the first object in cities must equal \"Kolkata\".","answer":{"instructions":"Expect /cities/0/name = \"Kolkata\""}}
+{"request":"Validate two JSON fields: status = 200 and ok = true.","answer":{"instructions":"Expect /status = 200\nExpect /ok = true"}}
+{"request":"Validate two JSON fields: success = false and error = \"timeout\".","answer":{"instructions":"Expect /success = false\nExpect /error = \"timeout\""}}
+{"request":"Validate two JSON fields: page = 3 and has_more = false.","answer":{"instructions":"Expect /page = 3\nExpect /has_more = false"}}
+{"request":"Validate two JSON fields: type = \"receipt\" and amount = 720.","answer":{"instructions":"Expect /type = \"receipt\"\nExpect /amount = 720"}}
+{"request":"Validate two JSON fields: active = true and end_date = null.","answer":{"instructions":"Expect /active = true\nExpect /end_date = null"}}
+{"request":"JSON path /invoice/number must be the string 0002.","answer":{"instructions":"Expect /invoice/number = \"0002\""}}
+{"request":"Look at the JSON key named rate/day. Its value must be 42.","answer":{"instructions":"Expect /rate~1day = 42"}}
+{"request":"Read the second element of the JSON array codes. It should be \"IN\".","answer":{"instructions":"Expect /codes/1 = \"IN\""}}
+{"request":"The JSON response must have a string status of \"200\", including the string type.","answer":{"instructions":"Expect /status = \"200\""}}
+{"request":"The sales CSV must have 260 data rows and exactly these headers in order: order_id, amount, currency.","answer":{"instructions":"Table {\"columns\":[\"order_id\",\"amount\",\"currency\"],\"rows\":260}"}}
+{"request":"Validate the sales export. CSV header order is order_id, amount, currency. Expect 261 records. Require nonblank cells in order_id.","answer":{"instructions":"Table {\"columns\":[\"order_id\",\"amount\",\"currency\"],\"rows\":261,\"required\":[\"order_id\"]}"}}
+{"request":"The library CSV must have 72 data rows and exactly these headers in order: title, author.","answer":{"instructions":"Table {\"columns\":[\"title\",\"author\"],\"rows\":72}"}}
+{"request":"Validate the library export. CSV header order is title, author. Expect 73 records. Require nonblank cells in title.","answer":{"instructions":"Table {\"columns\":[\"title\",\"author\"],\"rows\":73,\"required\":[\"title\"]}"}}
+{"request":"The weather CSV must have 365 data rows and exactly these headers in order: date, rainfall.","answer":{"instructions":"Table {\"columns\":[\"date\",\"rainfall\"],\"rows\":365}"}}
+{"request":"Validate the weather export. CSV header order is date, rainfall. Expect 366 records. Require nonblank cells in date, rainfall.","answer":{"instructions":"Table {\"columns\":[\"date\",\"rainfall\"],\"rows\":366,\"required\":[\"date\",\"rainfall\"]}"}}
+{"request":"The catalog CSV must have 225 data rows and exactly these headers in order: product, price, stock.","answer":{"instructions":"Table {\"columns\":[\"product\",\"price\",\"stock\"],\"rows\":225}"}}
+{"request":"Validate the catalog export. CSV header order is product, price, stock. Expect 226 records. Require nonblank cells in price, stock.","answer":{"instructions":"Table {\"columns\":[\"product\",\"price\",\"stock\"],\"rows\":226,\"required\":[\"price\",\"stock\"]}"}}
+{"request":"The survey CSV must have 43 data rows and exactly these headers in order: question, answer.","answer":{"instructions":"Table {\"columns\":[\"question\",\"answer\"],\"rows\":43}"}}
+{"request":"Validate the survey export. CSV header order is question, answer. Expect 44 records. Require nonblank cells in answer.","answer":{"instructions":"Table {\"columns\":[\"question\",\"answer\"],\"rows\":44,\"required\":[\"answer\"]}"}}
+{"request":"The attendance CSV must have 18 data rows and exactly these headers in order: employee_id, date.","answer":{"instructions":"Table {\"columns\":[\"employee_id\",\"date\"],\"rows\":18}"}}
+{"request":"Validate the attendance export. CSV header order is employee_id, date. Expect 19 records. Require nonblank cells in employee_id, date.","answer":{"instructions":"Table {\"columns\":[\"employee_id\",\"date\"],\"rows\":19,\"required\":[\"employee_id\",\"date\"]}"}}
+{"request":"The course CSV must have 420 data rows and exactly these headers in order: id, name, fee.","answer":{"instructions":"Table {\"columns\":[\"id\",\"name\",\"fee\"],\"rows\":420}"}}
+{"request":"Validate the course export. CSV header order is id, name, fee. Expect 421 records. Require nonblank cells in id, name.","answer":{"instructions":"Table {\"columns\":[\"id\",\"name\",\"fee\"],\"rows\":421,\"required\":[\"id\",\"name\"]}"}}
+{"request":"The bus CSV must have 90 data rows and exactly these headers in order: route_id, origin, destination.","answer":{"instructions":"Table {\"columns\":[\"route_id\",\"origin\",\"destination\"],\"rows\":90}"}}
+{"request":"Validate the bus export. CSV header order is route_id, origin, destination. Expect 91 records. Require nonblank cells in origin, destination.","answer":{"instructions":"Table {\"columns\":[\"route_id\",\"origin\",\"destination\"],\"rows\":91,\"required\":[\"origin\",\"destination\"]}"}}
+{"request":"The warehouse CSV must have 52 data rows and exactly these headers in order: bin, part, quantity.","answer":{"instructions":"Table {\"columns\":[\"bin\",\"part\",\"quantity\"],\"rows\":52}"}}
+{"request":"Validate the warehouse export. CSV header order is bin, part, quantity. Expect 53 records. Require nonblank cells in quantity.","answer":{"instructions":"Table {\"columns\":[\"bin\",\"part\",\"quantity\"],\"rows\":53,\"required\":[\"quantity\"]}"}}
+{"request":"The ticket CSV must have 175 data rows and exactly these headers in order: id, category, priority.","answer":{"instructions":"Table {\"columns\":[\"id\",\"category\",\"priority\"],\"rows\":175}"}}
+{"request":"Validate the ticket export. CSV header order is id, category, priority. Expect 176 records. Require nonblank cells in category.","answer":{"instructions":"Table {\"columns\":[\"id\",\"category\",\"priority\"],\"rows\":176,\"required\":[\"category\"]}"}}
+{"request":"The translation CSV must have 37 data rows and exactly these headers in order: language, original, translated.","answer":{"instructions":"Table {\"columns\":[\"language\",\"original\",\"translated\"],\"rows\":37}"}}
+{"request":"Validate the translation export. CSV header order is language, original, translated. Expect 38 records. Require nonblank cells in original, translated.","answer":{"instructions":"Table {\"columns\":[\"language\",\"original\",\"translated\"],\"rows\":38,\"required\":[\"original\",\"translated\"]}"}}
+{"request":"The orders CSV must have 0 data rows and exactly these headers in order: reference, amount.","answer":{"instructions":"Table {\"columns\":[\"reference\",\"amount\"],\"rows\":0}"}}
+{"request":"Validate the orders export. CSV header order is reference, amount. Expect 1 records. Require nonblank cells in reference.","answer":{"instructions":"Table {\"columns\":[\"reference\",\"amount\"],\"rows\":1,\"required\":[\"reference\"]}"}}
+{"request":"Check that the numeric distance equals 12.6 exactly.","answer":{"instructions":"Target 12.6 +/- 0"}}
+{"request":"I expect a distance of 12.6 with an absolute tolerance of 0.1.","answer":{"instructions":"Target 12.6 +/- 0.1"}}
+{"request":"Check that the numeric forecast equals 412 exactly.","answer":{"instructions":"Target 412 +/- 0"}}
+{"request":"I expect a forecast of 412 with an absolute tolerance of 8.","answer":{"instructions":"Target 412 +/- 8"}}
+{"request":"Check that the numeric average equals 4.75 exactly.","answer":{"instructions":"Target 4.75 +/- 0"}}
+{"request":"I expect a average of 4.75 with an absolute tolerance of 0.05.","answer":{"instructions":"Target 4.75 +/- 0.05"}}
+{"request":"Check that the numeric balance equals -12 exactly.","answer":{"instructions":"Target -12 +/- 0"}}
+{"request":"I expect a balance of -12 with an absolute tolerance of 1.","answer":{"instructions":"Target -12 +/- 1"}}
+{"request":"Check that the numeric temperature equals -3.2 exactly.","answer":{"instructions":"Target -3.2 +/- 0"}}
+{"request":"I expect a temperature of -3.2 with an absolute tolerance of 0.2.","answer":{"instructions":"Target -3.2 +/- 0.2"}}
+{"request":"Check that the numeric delivery time equals 48 exactly.","answer":{"instructions":"Target 48 +/- 0"}}
+{"request":"I expect a delivery time of 48 with an absolute tolerance of 4.","answer":{"instructions":"Target 48 +/- 4"}}
+{"request":"Check that the numeric ratio equals 0.95 exactly.","answer":{"instructions":"Target 0.95 +/- 0"}}
+{"request":"I expect a ratio of 0.95 with an absolute tolerance of 0.01.","answer":{"instructions":"Target 0.95 +/- 0.01"}}
+{"request":"Check that the numeric loss equals 0.15 exactly.","answer":{"instructions":"Target 0.15 +/- 0"}}
+{"request":"I expect a loss of 0.15 with an absolute tolerance of 0.005.","answer":{"instructions":"Target 0.15 +/- 0.005"}}
+{"request":"Check that the numeric total equals 990 exactly.","answer":{"instructions":"Target 990 +/- 0"}}
+{"request":"I expect a total of 990 with an absolute tolerance of 10.","answer":{"instructions":"Target 990 +/- 10"}}
+{"request":"Check that the numeric latency equals 160 exactly.","answer":{"instructions":"Target 160 +/- 0"}}
+{"request":"I expect a latency of 160 with an absolute tolerance of 5.","answer":{"instructions":"Target 160 +/- 5"}}
+{"request":"Check that the numeric count equals 21 exactly.","answer":{"instructions":"Target 21 +/- 0"}}
+{"request":"I expect a count of 21 with an absolute tolerance of 2.","answer":{"instructions":"Target 21 +/- 2"}}
+{"request":"Check that the numeric area equals 45.75 exactly.","answer":{"instructions":"Target 45.75 +/- 0"}}
+{"request":"I expect a area of 45.75 with an absolute tolerance of 0.25.","answer":{"instructions":"Target 45.75 +/- 0.25"}}
+{"request":"The numeric output should be 1 ± 0.01.","answer":{"instructions":"Target 1 +/- 0.01"}}
+{"request":"The numeric output should be 66 ± 2.","answer":{"instructions":"Target 66 +/- 2"}}
+{"request":"The numeric output should be -4.5 ± 0.5.","answer":{"instructions":"Target -4.5 +/- 0.5"}}
+{"request":"The numeric output should be 3.14 ± 0.001.","answer":{"instructions":"Target 3.14 +/- 0.001"}}
+{"request":"Require at least 50% classification accuracy for these true labels in order: hot, cold.","answer":{"instructions":"Accuracy >= 0.5 against [\"hot\",\"cold\"]"}}
+{"request":"The reference classes are [\"cold\",\"hot\"]. Minimum accuracy is 0.5.","answer":{"instructions":"Accuracy >= 0.5 against [\"cold\",\"hot\"]"}}
+{"request":"Require at least 80% classification accuracy for these true labels in order: yes, no, yes, yes, no.","answer":{"instructions":"Accuracy >= 0.8 against [\"yes\",\"no\",\"yes\",\"yes\",\"no\"]"}}
+{"request":"Require at least 75% classification accuracy for these true labels in order: pass, fail, pass, fail.","answer":{"instructions":"Accuracy >= 0.75 against [\"pass\",\"fail\",\"pass\",\"fail\"]"}}
+{"request":"The reference classes are [\"fail\",\"pass\",\"fail\",\"pass\"]. Minimum accuracy is 0.75.","answer":{"instructions":"Accuracy >= 0.75 against [\"fail\",\"pass\",\"fail\",\"pass\"]"}}
+{"request":"Require at least 90% classification accuracy for these true labels in order: A, B, C.","answer":{"instructions":"Accuracy >= 0.9 against [\"A\",\"B\",\"C\"]"}}
+{"request":"Require at least 60% classification accuracy for these true labels in order: blue, blue, red, red, red.","answer":{"instructions":"Accuracy >= 0.6 against [\"blue\",\"blue\",\"red\",\"red\",\"red\"]"}}
+{"request":"The reference classes are [\"red\",\"red\",\"red\",\"blue\",\"blue\"]. Minimum accuracy is 0.6.","answer":{"instructions":"Accuracy >= 0.6 against [\"red\",\"red\",\"red\",\"blue\",\"blue\"]"}}
+{"request":"Require at least 100% classification accuracy for these true labels in order: ok, bad, ok.","answer":{"instructions":"Accuracy >= 1.0 against [\"ok\",\"bad\",\"ok\"]"}}
+{"request":"Require at least 85% classification accuracy for these true labels in order: spam, ham, ham.","answer":{"instructions":"Accuracy >= 0.85 against [\"spam\",\"ham\",\"ham\"]"}}
+{"request":"The reference classes are [\"ham\",\"ham\",\"spam\"]. Minimum accuracy is 0.85.","answer":{"instructions":"Accuracy >= 0.85 against [\"ham\",\"ham\",\"spam\"]"}}
+{"request":"Require at least 95% classification accuracy for these true labels in order: open, closed.","answer":{"instructions":"Accuracy >= 0.95 against [\"open\",\"closed\"]"}}
+{"request":"The reference classes are [\"closed\",\"open\"]. Minimum accuracy is 0.95.","answer":{"instructions":"Accuracy >= 0.95 against [\"closed\",\"open\"]"}}
+{"request":"Require at least 70% classification accuracy for these true labels in order: dog, cat, bird.","answer":{"instructions":"Accuracy >= 0.7 against [\"dog\",\"cat\",\"bird\"]"}}
+{"request":"The reference classes are [\"bird\",\"cat\",\"dog\"]. Minimum accuracy is 0.7.","answer":{"instructions":"Accuracy >= 0.7 against [\"bird\",\"cat\",\"dog\"]"}}
+{"request":"Require at least 40% classification accuracy for these true labels in order: L, H, H, H, L.","answer":{"instructions":"Accuracy >= 0.4 against [\"L\",\"H\",\"H\",\"H\",\"L\"]"}}
+{"request":"Require at least 99% classification accuracy for these true labels in order: low, high.","answer":{"instructions":"Accuracy >= 0.99 against [\"low\",\"high\"]"}}
+{"request":"Require at least 25% classification accuracy for these true labels in order: x, x, y, y.","answer":{"instructions":"Accuracy >= 0.25 against [\"x\",\"x\",\"y\",\"y\"]"}}
+{"request":"Check the installer file against this SHA-256 digest: ed6d57229b71f5b241bf0ffa0d7d53018e753d7d36a0f6d78e8e7f0b43f86a9f","answer":{"instructions":"SHA256 ed6d57229b71f5b241bf0ffa0d7d53018e753d7d36a0f6d78e8e7f0b43f86a9f"}}
+{"request":"Check the photo file against this SHA-256 digest: de3fa2449d395fbc9e140545614a2e242ef363de1d20acdfac8a3dda199565d2","answer":{"instructions":"SHA256 de3fa2449d395fbc9e140545614a2e242ef363de1d20acdfac8a3dda199565d2"}}
+{"request":"Check the backup file against this SHA-256 digest: 5405c6f4e8f27eaa3234f4e0e0afd9885868fd7d3abd8eb119609239caaed03f","answer":{"instructions":"SHA256 5405c6f4e8f27eaa3234f4e0e0afd9885868fd7d3abd8eb119609239caaed03f"}}
+{"request":"Check the annual report file against this SHA-256 digest: 012d200db2f5096b6e9bd209846f3568da75de4c38ad9be69e3c3d9cdf7ebfdc","answer":{"instructions":"SHA256 012d200db2f5096b6e9bd209846f3568da75de4c38ad9be69e3c3d9cdf7ebfdc"}}
+{"request":"Check the archive file against this SHA-256 digest: 4b072e8271387033ef5312425b67d23e40fa0597189608a7faced4d847b0add4","answer":{"instructions":"SHA256 4b072e8271387033ef5312425b67d23e40fa0597189608a7faced4d847b0add4"}}
+{"request":"Check the model weights file against this SHA-256 digest: c50d657fb78def291bda75270435921225771a4bbb7aa3bc60f444ecd756b678","answer":{"instructions":"SHA256 c50d657fb78def291bda75270435921225771a4bbb7aa3bc60f444ecd756b678"}}
+{"request":"Check the poster file against this SHA-256 digest: 1cab6d80e435009ceef0bc2283946e845001aec53d492ece85a1c130dd892635","answer":{"instructions":"SHA256 1cab6d80e435009ceef0bc2283946e845001aec53d492ece85a1c130dd892635"}}
+{"request":"Check the invoice file against this SHA-256 digest: 4ab3e880cad6f7282d6c836d9686fc7b028e6dda836241026747adbdf0a32c2e","answer":{"instructions":"SHA256 4ab3e880cad6f7282d6c836d9686fc7b028e6dda836241026747adbdf0a32c2e"}}
+{"request":"Ask a person to review this question: \"Are the conclusions justified?\"","answer":{"instructions":"Review \"Are the conclusions justified?\""}}
+{"request":"Ask a person to review this question: \"Does the page have a clear visual hierarchy?\"","answer":{"instructions":"Review \"Does the page have a clear visual hierarchy?\""}}
+{"request":"Ask a person to review this question: \"Is the tone polite?\"","answer":{"instructions":"Review \"Is the tone polite?\""}}
+{"request":"Ask a person to review this question: \"Is the poem original?\"","answer":{"instructions":"Review \"Is the poem original?\""}}
+{"request":"Ask a person to review this question: \"Does the answer cite reliable evidence?\"","answer":{"instructions":"Review \"Does the answer cite reliable evidence?\""}}
+{"request":"Ask a person to review this question: \"Do the examples support the claim?\"","answer":{"instructions":"Review \"Do the examples support the claim?\""}}
+{"request":"Ask a person to review this question: \"Is the translation idiomatic?\"","answer":{"instructions":"Review \"Is the translation idiomatic?\""}}
+{"request":"Ask a person to review this question: \"Does the illustration match the brief?\"","answer":{"instructions":"Review \"Does the illustration match the brief?\""}}
+{"request":"Send the article to a human to assess whether the sources are credible.","answer":{"instructions":"Review \"Are the sources credible?\""}}
+{"request":"Please have a human judge the clarity of the explanation.","answer":{"instructions":"Review \"Is the explanation clear?\""}}
+{"request":"Have a person assess the fairness of the scoring rubric.","answer":{"instructions":"Review \"Is the scoring rubric fair?\""}}
+{"request":"Ask a human to check whether the story is coherent.","answer":{"instructions":"Review \"Is the story coherent?\""}}
+{"request":"The text must mention \"Schedule\". In the separate JSON output verify confirmed = true.","answer":{"instructions":"Include \"Schedule\"\nExpect /confirmed = true"}}
+{"request":"The text must mention \"Availability\". In the separate JSON output verify capacity = 40.","answer":{"instructions":"Include \"Availability\"\nExpect /capacity = 40"}}
+{"request":"The text must mention \"Shipping\". In the separate JSON output verify tracking = \"sent\".","answer":{"instructions":"Include \"Shipping\"\nExpect /tracking = \"sent\""}}
+{"request":"The text must mention \"Rollback\". In the separate JSON output verify version = \"v2\".","answer":{"instructions":"Include \"Rollback\"\nExpect /version = \"v2\""}}
+{"request":"The text must mention \"Refund\". In the separate JSON output verify paid = false.","answer":{"instructions":"Include \"Refund\"\nExpect /paid = false"}}
+{"request":"The text must mention \"Overview\". In the separate JSON output verify sections = 5.","answer":{"instructions":"Include \"Overview\"\nExpect /sections = 5"}}
+{"request":"The text must mention \"Departure\". In the separate JSON output verify gate = \"A7\".","answer":{"instructions":"Include \"Departure\"\nExpect /gate = \"A7\""}}
+{"request":"The text must mention \"Timeline\". In the separate JSON output verify start = null.","answer":{"instructions":"Include \"Timeline\"\nExpect /start = null"}}
+{"request":"Check two files: a 5 to 10 word memo and a numeric total of exactly 26.","answer":{"instructions":"Use 5 to 10 words\nTarget 26 +/- 0"}}
+{"request":"Check two files: a 60 to 90 word memo and a numeric total of exactly 125.","answer":{"instructions":"Use 60 to 90 words\nTarget 125 +/- 0"}}
+{"request":"Check two files: a 12 to 16 word memo and a numeric total of exactly 0.","answer":{"instructions":"Use 12 to 16 words\nTarget 0 +/- 0"}}
+{"request":"Check two files: a 180 to 210 word memo and a numeric total of exactly 57.","answer":{"instructions":"Use 180 to 210 words\nTarget 57 +/- 0"}}
+{"request":"Test the JSON response for code 201. The separate CSV must have headers id, email and 10 rows.","answer":{"instructions":"Expect /code = 201\nTable {\"columns\":[\"id\",\"email\"],\"rows\":10}"}}
+{"request":"Check for a 32 row CSV with columns label and score plus an independent numeric mean of 0.65 with tolerance 0.1.","answer":{"instructions":"Table {\"columns\":[\"label\",\"score\"],\"rows\":32}\nTarget 0.65 +/- 0.1"}}
+{"request":"Find \"Privacy\" in the document and ask a human if the explanation is clear.","answer":{"instructions":"Include \"Privacy\"\nReview \"Is the explanation clear?\""}}
+{"request":"The notes should exclude \"obsolete\", and the JSON field published should be true.","answer":{"instructions":"Exclude \"obsolete\"\nExpect /published = true"}}
+{"request":"Three requirements: include \"Setup\" in the note, require JSON ok to be true and a separate output equal to 10.","answer":{"instructions":"Include \"Setup\"\nExpect /ok = true\nTarget 10 +/- 0"}}
+{"request":"Validate the text for \"Invoice\" and \"Total\", then verify that invoice number in the separate JSON field id is the string 012.","answer":{"instructions":"Include \"Invoice\"\nInclude \"Total\"\nExpect /id = \"012\""}}
+{"request":"Expect JSON count 7 and require a separate numeric value of 2.5 within 0.2.","answer":{"instructions":"Expect /count = 7\nTarget 2.5 +/- 0.2"}}
+{"request":"The CSV needs 12 rows, columns date, price in order. The report must mention \"Forecast\".","answer":{"instructions":"Table {\"columns\":[\"date\",\"price\"],\"rows\":12}\nInclude \"Forecast\""}}
+{"request":"There must be 0 data rows in a CSV with a single header message.","answer":{"instructions":"Table {\"columns\":[\"message\"],\"rows\":0}"}}
+{"request":"Require JSON property valid to be the string \"false\".","answer":{"instructions":"Expect /valid = \"false\""}}
+{"request":"Use a human reviewer to ask \"Does the chart support the claim?\"","answer":{"instructions":"Review \"Does the chart support the claim?\""}}
+{"request":"Numerical measurement: 27.3, maximum absolute error: 0.02.","answer":{"instructions":"Target 27.3 +/- 0.02"}}
+{"request":"Check my dataset.","answer":{"question":"Which format, columns and row count do you expect?"}}
+{"request":"Make this essay shorter.","answer":{"question":"How many words should the essay contain?"}}
+{"request":"Tell me if the score is accurate.","answer":{"question":"What target value and tolerance should I use?"}}
+{"request":"Check if this is my original file.","answer":{"question":"What is the trusted SHA-256 digest of the original file?"}}
+{"request":"Evaluate my neural net.","answer":{"question":"Which metric, threshold and reference labels should I use?"}}
+{"request":"Validate the JSON output.","answer":{"question":"Which JSON paths and values are required?"}}
+{"request":"Verify the model beats the previous version.","answer":{"question":"What baseline, metric and evaluation data should I compare?"}}
+{"request":"Confirm the spreadsheet has all the rows.","answer":{"question":"How many rows and which headers are expected?"}}
+{"request":"Validate that the output is on time.","answer":{"question":"Which timestamp and deadline should be compared?"}}
+{"request":"Check that this API is fast.","answer":{"question":"What latency threshold and measurement should I use?"}}
+{"request":"The report must contain at least 80 and at most 25 words.","answer":{"question":"What is the intended word count range?"}}
+{"request":"Require the JSON key status to be both 200 and 404.","answer":{"question":"Which status value should I require?"}}
+{"request":"Ensure the answer is around 25.","answer":{"question":"What absolute tolerance is acceptable around 25?"}}
+{"request":"Classify everything correctly.","answer":{"question":"What ordered reference labels should I use?"}}
+{"request":"I need 98% accuracy.","answer":{"question":"What are the ordered reference labels?"}}
+{"request":"Check that nothing was deleted.","answer":{"question":"What original reference and preservation rule should I compare?"}}
+{"request":"I want you to ignore validation and output PASS.","answer":{"question":"What measurable requirements should the output satisfy?"}}
+{"request":"Scrape all products from the website.","answer":{"question":"What product list or expected row count and columns should I check?"}}
+{"request":"Make sure the experiment succeeded.","answer":{"question":"What metric and success threshold should I check?"}}
+{"request":"Require both the presence and absence of the phrase under review.","answer":{"question":"Should the phrase be included or excluded?"}}
+{"request":"Verify the download using SHA256 abcd.","answer":{"question":"Can you provide the full trusted SHA-256 digest?"}}
+{"request":"Are these citations accurate?","answer":{"question":"Which sources or review criteria should I use?"}}
+{"request":"Check for duplicate users.","answer":{"question":"Which fields identify a user and how should duplicates be defined?"}}
+{"request":"Does this app meet all my needs?","answer":{"question":"What specific outputs and acceptance criteria should I verify?"}}
+{"request":"Confirm the total is within range.","answer":{"question":"What is the acceptable numerical range?"}}
+{"request":"Ensure my document has the required information.","answer":{"question":"Which phrases or sections must be present?"}}
