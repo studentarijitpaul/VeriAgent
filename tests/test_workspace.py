@@ -119,3 +119,24 @@ def test_model_missing_manual_still_available(monkeypatch, tmp_path):
     assert "missing" in app.warning[0].value and not app.exception
     app.radio(key="task_style").set_value("Instructions").run()
     assert app.checkbox and not app.exception
+
+
+def test_paste_and_replace_and_remove_evidence():
+    app = open_app().radio(key="task_source").set_value("My task").run()
+    app.text_area[0].set_value("Target 50 +/- 2").run()
+    app.radio[-1].set_value("Paste").run()
+    app.text_area[-1].set_value("52").run()
+    app.selectbox[0].select("COMPLETED").run()
+    assert submit(app)["verdict"] == "PASS"
+    app.text_area[-1].set_value("53").run()
+    assert "Download report" not in labels(app)
+    assert submit(app)["verdict"] == "FAIL"
+    app.radio[-1].set_value("Upload").run()
+    assert submit(app)["verdict"] == "INCONCLUSIVE"
+
+
+def test_integrity_always_uses_raw_bytes():
+    app = open_app().radio(key="task_source").set_value("My task").run()
+    app.text_area[0].set_value("SHA256 " + "0" * 64).run()
+    assert not any("Paste" in r.options for r in app.radio)
+    assert len(app.file_uploader) == 2

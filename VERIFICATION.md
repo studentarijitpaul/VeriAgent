@@ -1,89 +1,64 @@
-# Verification record · 15 December 2026
+# Verification record · 16 December 2026
 
-## Optional local AI
+The multi-purpose app and the CSV comparison run locally. All examples use synthetic data. OpenAI Codex implemented the CSV verifier and the additional scenarios. This record documents software behavior and makes no claim of independently written participant code.
 
-On Linux x86_64 with CPython 3.12.16, the core environment passed 131 tests, including 15 new checks for data validation, model output handling, response masking and UI approval. The 16 original college tests remain skipped. Ruff lint and formatting passed.
+## Reproduce the checks
 
-A separate CPU environment loaded PyTorch 2.10.0+cpu, Transformers 4.57.6, PEFT 0.18.1 and Accelerate 1.16.0. The offline smoke test updated LoRA weights on a tiny, randomly initialized Qwen2 model, checked unchanged base bytes, reloaded the adapter, performed a warm start and handled an invalid generation. Both synthetic splits validated.
+Use Python 3.12 at the repository root. The following commands use the core environment without requiring model weights.
 
-The Colab notebook passed nbformat validation. A local simulation used a trusted source ZIP, substituted local file transfer for Colab, used installed packages and replaced the model download with the miniature model. The simulation trained for 28 updates and verified exported ZIP contents. The GitHub workflow passed YAML parsing and shell syntax checks. Neither cloud environment was run. Full pretrained downloads, GPU and Windows behavior, real draft quality and model accuracy remain unverified. No pretrained adapter is included.
+```sh
+uv sync --locked --inexact --group dev
+uv run --no-sync python lab.py
+uv run --no-sync python measure.py
+uv run --no-sync pytest -q -rs
+uv run --no-sync ruff check .
+uv run --no-sync ruff format --check .
+```
 
-## Multi-purpose workspace · v0.2.0
+On Linux x86_64 with CPython 3.12.16 the core suite passed 175 tests with zero skips. The previous build had 16 pending integration tests. Those tests now run against the real verifier. Any future incomplete implementation fails the integration suite. Unit tests still simulate specific failures to exercise error handling.
 
-A fresh Git archive on Linux x86_64 with CPython 3.12.16 installed 41 packages using the lock. Package versions are unchanged from the original run. After setup, uv ran offline.
+## CSV benchmark
 
-| Check | Actual result |
-| --- | --- |
-| `uv sync --locked --group dev` | Exit 0 in a fresh virtual environment using cached packages |
-| `uv run --locked pytest -q -rs` | Exit 0 · 116 passed and 16 blocked college tests skipped out of 132 |
-| New checks | 49/49 passed across workflow, CLI, monitoring and Streamlit interaction tests |
-| `uv run --locked ruff check .` | Exit 0 |
-| `uv run --locked ruff format --check .` | Exit 0 · 25 files checked |
-| Streamlit loopback health request | HTTP success with body ok |
-| CLI review of the release example | AWAITING_APPROVAL, exit 2 |
-| First output only, activity interrupted | PARTIAL, exit 2. Saved a checkpoint. |
-| Resume with the second output | PASS, exit 0 |
-| Original `python lab.py` | Exit 1 · 8/8 pending, 0/8 exact |
+The original `lab.py`, `expected.json`, `source.csv` and eight case files are byte-identical to the starter archive. Both the CLI benchmark and the service matched all eight expected issue lists. Zero of six faulty exports passed and zero of two good exports failed. The output-only baseline accepted four faulty exports.
 
-Automated UI tests cover all six synthetic examples, custom contracts, checkpoint uploads, changed requirements, stale reports, page isolation and literal text. Tracking tests simulate a timeout, a save failure and a crash after all outputs arrive. They do not exercise an external agent provider. New inputs are synthetic. Browser-level download testing, a live third-party integration, Windows and production privacy and load reviews remain unverified.
+| Sample | Output-only check | Reference-based result | Verified issues |
+| --- | --- | --- | --- |
+| clean | PASS | PASS | None |
+| reordered | PASS | PASS | None |
+| merged_by_name | PASS | FAIL | Missing 003 |
+| silent_fee_change | PASS | FAIL | Changed 003 |
+| invented_row | PASS | FAIL | Extra 005 |
+| same_count_swap | PASS | FAIL | Extra 005 and missing 003 |
+| duplicate_left | FAIL | FAIL | Duplicate 001 |
+| blank_fee | FAIL | FAIL | Changed 002 |
 
----
+Further tests combine quoted newlines, repeated changes, leading zeros, conflicting originals, reordered records and truncated evidence. The verifier indexes the original, inspects every candidate row, then sorts the distinct issues. The upload path rejects invalid references before comparison. A pass says nothing about the truth of a fee outside the supplied reference.
 
-## Original college lab · historical v0.1.0 results
+### Local timing sample
 
-The following measurements cover the legacy college exercise only. They do not measure the general workspace.
+Five repetitions per stage on identical synthetic inputs, reported as medians in milliseconds. `measure.py` times parsing both files, verifying copies and serializing the completed passing report separately. Disk access and UI rendering are excluded.
 
-**BLOCKED** — the starter raises `NotImplementedError` on every comparable input. The next step is to implement `verify` in [verifier.py](verifier.py) and add one independently authored, previously unseen scenario. No participant code was replaced.
+| Rows per file | Parse both | Verify with copies | Serialize |
+| ---: | ---: | ---: | ---: |
+| 1,000 | 3.322 | 1.004 | 0.058 |
+| 10,000 | 47.467 | 10.722 | 0.033 |
+| 50,000 | 346.504 | 77.802 | 0.027 |
 
-## Repeatable checks
+## Browser checks
 
-Tested on Linux x86_64 with CPython 3.12.16 and uv 0.13.15. The lock resolved Streamlit 1.68.0, pytest 9.2.0, Hypothesis 6.174.1 and Ruff 0.17.7. The initial install and a second installation from a clean Git archive both succeeded. The latter reused the package cache. The second run used uv offline mode after installation.
+A local Chromium 143 session exercised the Streamlit app. The release demo failed on a false readiness flag, returned PARTIAL on missing evidence and passed on the complete example. A separate custom task used the bundled notes and an interrupted execution status. The browser downloaded a checkpoint, reloaded the page, restored the checkpoint and added the response. Both steps passed after the new approval and completed status. Both downloaded report hashes matched the actual inputs.
 
-| Command | Exit | Observed |
-| --- | --- | --- |
-| `python lab.py` before any edits | 1 | 0/8 exact, 8 pending |
-| `uv sync --locked --group dev` | 0 | 41 installed packages |
-| `uv run --locked python lab.py` | 1 | 0/8 exact, 8 pending |
-| `uv run --locked pytest -q -rs` | 0 | 67 passed, 16 skipped out of 83 |
-| `uv run --locked ruff check .` | 0 | Passed |
-| `uv run --locked ruff format --check .` | 0 | 11 files formatted. The two original Python files retain starter formatting. |
-| `uv run --locked python measure.py` | 0 | Diagnostic runs completed with pending comparisons |
-| `uv run --locked streamlit run app.py --server.address 127.0.0.1` | Started | Local health request returned ok, curl exit 0. Server stopped after the check. |
+The CSV demo identified the swapped ID, detected the fee change and accepted a reordered export. The downloaded swap report contained the expected pairs and both hashes matched independently. Uploading the original and reordered CSVs passed. Replacing the export cleared the stale report and the blank fee failed. Reset cleared the download. A 390-pixel viewport check found no horizontal document overflow on the reset page.
 
-The 67 passing tests cover 31 parser, 31 adapter/report and five Streamlit AppTest checks. Test-only responses isolate UI behavior after PASS, changed and missing IDs, limits and failures. The real sample test checks download-button bytes against the service for all eight pending cases. The 16 blocked tests cover eight starter cases, seven additional comparisons and one generated permutation/mutation check with seed 15122026. No human test is included in those counts.
+A fresh Git archive was installed with the locked dependencies. All 175 tests passed again. Ruff lint and formatting passed on the project. The CLI required an approved digest, reported PARTIAL after recording only the text, then returned PASS on a resumed run with the JSON response.
 
-All twelve original files other than the updated README matched the starter archive byte for byte after testing, including the oracle, eight cases and verifier. The archive's SHA-256 was `fb7aa314b8d49e2712aa86904a7173660bcc21855a11ca3cb0221b4486398a32`.
+## AI checks and limits
 
-## Eight synthetic samples
+In the browser the real Qwen 1.5B adapter produced `Expect /archived = false` for an English request. After approval, pasting `{"archived":true}` produced FAIL. The browser recordings use synthetic inputs with idle time trimmed.
 
-Each observed service result below is **INCONCLUSIVE** with reason **verifier_pending**. Actual issue lists and evidence are unavailable for all eight. Times cover one service call each, excluding disk I/O.
 
-| Sample | Expected verdict and pairs | Output-only baseline | Actual | ms |
-| --- | --- | --- | --- | ---: |
-| clean | PASS, empty | PASS | Pending | 0.250 |
-| reordered | PASS, empty | PASS | Pending | 0.039 |
-| merged_by_name | FAIL, missing 003 | PASS | Pending | 0.034 |
-| silent_fee_change | FAIL, changed 003 | PASS | Pending | 0.108 |
-| invented_row | FAIL, extra 005 | PASS | Pending | 0.031 |
-| same_count_swap | FAIL, extra 005 and missing 003 | PASS | Pending | 0.030 |
-| duplicate_left | FAIL, duplicate 001 | FAIL | Pending | 0.037 |
-| blank_fee | FAIL, changed 002 | FAIL | Pending | 0.029 |
+The [1.5B adapter record](adapters/qwen2.5-1.5b-v2/README.md) describes the two completed training passes, recovery and 24-request comparison. The raw 1.5B adapter produced 22 parseable responses and 13 exact matches. Both committed weight files matched their recorded SHA-256 digests.
 
-The baseline accepted 4/6 faulty exports and rejected 0/2 good exports. For the participant benchmark, 0/8 scheduled comparisons completed. There were 8 pending, 0 other inconclusive, 0 runtime errors and 0 skipped benchmark invocations. No faulty candidate was accepted among six scheduled and no good candidate was rejected among two scheduled. Both rates over completed decisions are **N/A**. These examples cannot establish real-world accuracy.
+Replaying those same saved predictions through the additional draft review flagged three incorrect drafts for clarification, covering a changed temperature, dropped labels and a bracketed JSON path. It left all 13 exact matches intact. These examples informed the review logic and are regression tests, not a fresh evaluation. Drafts can still omit conditions or misread values. Approval is mandatory.
 
-## Synthetic measurements
-
-On an AMD EPYC 9V74 host, each pair used two identical CSVs containing one unique five-digit ID per row, a numbered name and a decimal fee string. Five timed repetitions per stage used the median of perf_counter_ns. One additional run used tracemalloc for peak Python allocations, excluding prebuilt inputs and process-level memory. Parsing includes validation and indexing both inputs. Serialization covers only the pending report. Verification timings are unavailable.
-
-| Rows per file | Bytes per file | Parse pair, ms | Parse peak, KiB | JSON, ms | JSON peak, KiB |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 1,000 | 22,914 | 2.549 | 1,011.8 | 0.021 | 7.6 |
-| 10,000 | 239,914 | 29.258 | 10,170.0 | 0.021 | 7.6 |
-| 50,000 | 1,279,914 | 208.179 | 53,127.2 | 0.021 | 7.6 |
-
-## Remaining release checks
-
-1. Finish the participant work. Re-run the commands above. Require eight exact issue lists with multiplicity preserved, zero pending and all integration tests passing.
-2. In a live browser, compare the two Valley College IDs. Run merged_by_name, same_count_swap and reordered. Compare the actual CLI pairs, UI records and downloaded JSON. Verify each digest independently with `sha256sum` or PowerShell `Get-FileHash`.
-3. Upload source.csv and cases/reordered.csv manually. After a genuine PASS, replace either file, confirm the verdict and download vanish and check Reset. Repeat with two isolated browser sessions, literal markup, keyboard navigation, narrow screens and network disconnected. Check that no records leave the local machine. Automated widget checks do not cover browser downloads, transport privacy or accessibility.
-4. Repeat on Windows and measure the completed engine. Windows, real browser walkthrough, full privacy checks, a real agent run and production deployment are unverified. A real agent run is optional.
+The CLI and UI rely on the reported execution state. Checkpoints contain unencrypted evidence and cannot restart an external job. A browser rehearsal is not a security audit. Windows launch, GPU training, hosted deployment, Colab and GitHub Actions have not been executed in this verification run.

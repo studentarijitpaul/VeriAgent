@@ -86,7 +86,7 @@ def test_swap_evidence_then_reset():
 
 
 def test_real_sample_reports():
-    """Use the installed participant function, including its pending state."""
+    """Compare actual UI downloads with the service for all eight samples."""
     import streamlit as st
 
     from veriagent.run import run

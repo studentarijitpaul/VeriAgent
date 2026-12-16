@@ -6,6 +6,7 @@ from pathlib import Path
 
 from ..plugins import Invalid, digest, require
 from .data import SYSTEM, messages, parse_answer
+from .review import review_draft
 
 MODELS = ("Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct")
 BASE = Path("models/base")
@@ -157,7 +158,7 @@ def generate(bundle, text, max_new_tokens=256):
 def draft(text, base=BASE, adapter=None, device="auto"):
     messages(text)
     try:
-        return generate(load(base, adapter, device), text)
+        return review_draft(text, generate(load(base, adapter, device), text))
     except Invalid:
         raise
     except (ImportError, OSError, RuntimeError, ValueError, MemoryError) as exc:

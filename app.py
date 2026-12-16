@@ -159,6 +159,16 @@ def display(r: Report):
 
 def college():
     st.title("VeriAgent")
+    with st.sidebar:
+        st.divider()
+        st.caption("CSV DEDUPLICATION")
+        st.subheader("Preserve every ID")
+        st.write(
+            "Compare the export with its original. Similar names can refer to distinct records."
+        )
+        st.divider()
+        st.caption("REPORT DETAILS")
+        st.write("Missing and invented IDs, duplicate records, and changed names or fees.")
     st.caption("LOCAL CSV VERIFICATION   /   college-dedup/v1")
     st.subheader("Did every college survive deduplication?")
     st.write(
@@ -190,6 +200,7 @@ def switch():
 
 def main():
     st.set_page_config(page_title="VeriAgent · Task verification", layout="centered")
+    st.sidebar.caption("VERIAGENT    /    LOCAL WORKSPACE")
     page = st.sidebar.selectbox(
         "Workspace", ["Task verification", "College CSV"], key="workspace", on_change=switch
     )

@@ -21,6 +21,17 @@ EXAMPLES = {
             "json": (ROOT / "response.json").read_bytes(),
         },
     ),
+    "Model release audit": (
+        (
+            'Include "Evaluation"\nExclude "TODO"\nExpect /ready = true\n'
+            'Accuracy >= 0.8 against ["red","blue","red","red","blue"]'
+        ),
+        {
+            "text": b"Evaluation is complete. The model is ready.",
+            "json": b'{"ready":true}',
+            "classification": b'["red","blue","blue","red","blue"]',
+        },
+    ),
     "Prediction quality": (
         'Accuracy >= 0.8 against ["red","blue","red","red","blue"]',
         {"classification": b'["red","blue","blue","red","blue"]'},
@@ -197,17 +208,45 @@ def evidence(plan, key):
     for step in plan["steps"]:
         name = step["id"]
         st.text(f"{name}  ·  {PLUGINS[step['kind']].help}")
-        file = st.file_uploader(
-            f"Output for {name}",
-            key=f"task_upload_{key}_{name}",
-            max_upload_size=5,
-            on_change=discard,
+        paste = (
+            step["kind"] != "file"
+            and st.radio(
+                f"Input for {name}",
+                ["Upload", "Paste"],
+                horizontal=True,
+                key=f"task_mode_{key}_{name}",
+                on_change=discard,
+            )
+            == "Paste"
         )
-        if file is not None:
-            inputs[name] = file.getvalue()
+        if paste:
+            text = st.text_area(
+                f"Paste output for {name}",
+                key=f"task_paste_{key}_{name}",
+                max_chars=100000,
+                height=94,
+                on_change=discard,
+                help="UTF-8 text. Use Upload to preserve the exact file bytes.",
+            )
+            data = text.encode() if text else None
+        else:
+            file = st.file_uploader(
+                f"Output for {name}",
+                key=f"task_upload_{key}_{name}",
+                max_upload_size=5,
+                on_change=discard,
+            )
+            data = file.getvalue() if file is not None else None
+        if data is not None:
+            inputs[name] = data
             check_inputs(plan, inputs)
         elif name in inputs:
             st.caption("Using restored file · " + digest(inputs[name])[:12])
+    missing = [s["id"] for s in plan["steps"] if s["id"] not in inputs]
+    if missing:
+        st.caption("Missing evidence · " + ", ".join(missing))
+    else:
+        st.caption("Evidence supplied for every step. Verify to check its contents.")
     state = st.selectbox(
         "Reported execution status", STATES, index=3, key="task_state_" + key, on_change=discard
     )
@@ -219,22 +258,24 @@ def evidence(plan, key):
 
 def show_report(report, plan, inputs):
     st.divider()
+    st.subheader("Verification report")
     verdict = report["verdict"]
     show = {"PASS": st.success, "FAIL": st.error, "ERROR": st.error}.get(verdict, st.warning)
     show(f"**{verdict}**  ·  {REASONS[report['reason_code']]}")
     st.text(
         f"Execution  {report['execution_status']}      Steps passed  {report['passed_steps']} / {report['total_steps']}"
     )
+    if report["missing_steps"]:
+        st.text("Missing outputs  ·  " + ", ".join(report["missing_steps"]))
     for row in report["steps"]:
         with st.expander(f"{row['status']}  ·  {row['id']}", expanded=row["status"] != "PASS"):
             if "reason" in row:
                 st.text(row["reason"])
             for check in row["checks"]:
                 st.text(f"{check['status']}  ·  {check['label']}")
-                for side in ("expected", "observed"):
-                    st.text(
-                        side.capitalize() + "  " + json.dumps(check[side], ensure_ascii=False)
-                    )
+                for column, side in zip(st.columns(2), ("expected", "observed"), strict=True):
+                    column.caption(side.upper())
+                    column.text(json.dumps(check[side], ensure_ascii=False))
             if row["sha256"]:
                 st.caption(f"{row['bytes']:,} bytes · SHA-256")
                 st.code(row["sha256"], language=None)
@@ -250,10 +291,36 @@ def show_report(report, plan, inputs):
         download("Download checkpoint", checkpoint(plan, inputs), "checkpoint")
 
 
+def progress(plan, inputs, approved):
+    report = st.session_state.get("task_report") if approved else None
+    with st.sidebar:
+        st.divider()
+        st.caption("CURRENT TASK")
+        if report:
+            st.subheader(report["verdict"])
+            passed, total = report["passed_steps"], report["total_steps"]
+            st.progress(passed / total, text=f"{passed} of {total} steps passed")
+            for step in report["steps"]:
+                st.text(f"{step['status']}  ·  {step['id']}")
+        else:
+            st.subheader("Ready to check" if approved else "Review required")
+            st.caption("Evidence supplied")
+            for step in plan["steps"]:
+                state = "Added" if step["id"] in inputs else "Missing"
+                st.text(f"{state}  ·  {step['id']}")
+        st.divider()
+        st.caption("ABOUT THE VERDICT")
+        st.write(
+            "A pass requires complete evidence, a finished task and a match for every approved rule."
+        )
+        st.caption(
+            "Private checkpoints contain the original files. Keep them on a trusted device."
+        )
+
+
 def workspace():
-    st.caption("OFFLINE VERIFICATION   /   0.2")
-    st.title("VeriAgent")
-    st.write("Define what success means, then check each output against those requirements.")
+    st.title("VeriAgent", anchor=False)
+    st.write("Approve the rules, check the evidence and see exactly where a task failed.")
     custom = (
         st.radio(
             "Source",
@@ -299,6 +366,7 @@ def workspace():
             approved=key,
             mode="user_upload" if custom else "synthetic_sample",
         )
+    progress(plan, inputs, approved)
     if approved and "task_report" in st.session_state:
         show_report(st.session_state.task_report, plan, inputs)
     st.caption(

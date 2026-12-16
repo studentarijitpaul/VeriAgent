@@ -4,6 +4,10 @@ Check the outputs of an AI agent, script or human against requirements you appro
 
 **Try it in a minute.** The default demo checks release notes and a saved API response. The response returns HTTP 200, but the readiness flag is false. Inspect the inputs, approve the checks and select **Verify outputs**. Switch to **Complete** for a passing example or **Interrupted** for missing evidence.
 
+## Windows quick start
+
+Open Command Prompt in the repository folder with [uv](https://docs.astral.sh/uv/) installed. Run `run.cmd` for the core app or `run.cmd ai` to install the optional CPU dependencies and fetch the matching Qwen 1.5B base once (about 3.1 GB). The launcher uses the project virtual environment. Visit [localhost](http://127.0.0.1:8501) and use Ctrl+C to stop. For a custom GPU environment follow the manual [training guide](training/README.md).
+
 ## Optional local AI
 
 [Try the Qwen2.5-1.5B adapter](adapters/qwen2.5-1.5b-v2/README.md) trained on [240 multi-domain requests](training/v2/README.md). On the same 24 held-out requests, this adapter produced 22 valid drafts and 13 exact matches. The earlier 0.5B adapter produced 15 valid drafts and 4 exact matches. Check values and missing conditions before approval. Even valid drafts can misrepresent the request.
@@ -11,6 +15,8 @@ Check the outputs of an AI agent, script or human against requirements you appro
 [Use the trained Qwen2.5-0.5B adapter](adapters/qwen2.5-0.5b-v1/README.md) to try local drafting without training a model. Download the matching base weights once. The adapter is experimental and its proposed checks require review.
 
 [Train and use a Hugging Face LoRA adapter](training/README.md) on your computer, in [Colab](training/VeriAgent_Colab.ipynb) or with the [manual GitHub Actions workflow](.github/workflows/train.yml). Under **My task → Local AI**, the model proposes editable checks or asks a clarification question. You approve the requirements and the existing verifier decides the result. The base app works without these dependencies.
+
+The UI and `veriagent.ai draft` cross-check selected model proposals against the request. Unrecognized target values, nonzero tolerances, classification thresholds, ordered reference labels and file digests can prompt clarification. Array brackets in JSON paths also trigger a question. When possible, supply labels as an ordered JSON string array. These checks can miss omitted conditions and cannot establish intent. The saved benchmarks measure raw generations before this review.
 
 ## Run the app
 
@@ -25,7 +31,7 @@ Open [localhost](http://127.0.0.1:8501). After installation, add `--offline` aft
 
 1. Choose **My task**. Enter supported instructions or paste a JSON contract.
 2. Review the contract, including the expected values, and approve it. Changing rules invalidates approval. Download the contract for repeat runs.
-3. Attach one output per step. Set the reported execution status. Leave unavailable files empty.
+3. Attach one output per step or choose **Paste** for short UTF-8 values (up to 100,000 characters). Use **Upload** for byte-exact file checks. Set the reported execution status. An empty input uses any restored evidence for that step, otherwise the step is missing.
 4. Select **Verify outputs**. Inspect expected and observed values, digests and missing steps. Save the JSON report if needed.
 5. To resume later, opt in to a checkpoint, keep the contract and checkpoint private, then reopen the same contract and choose **Resume saved evidence**. Add missing outputs or replace old ones. All checks run again.
 
@@ -121,14 +127,20 @@ Contracts allow 1–16 steps, up to 1 MiB of contract JSON, 5 MiB per output and
 
 Keep Streamlit bound to loopback and use trusted local inputs. Downloads may include confidential data. **Checkpoints include complete, unencrypted evidence.** A hash detects accidental changes but cannot authenticate a source or protect against someone replacing both content and hash. Restored evidence is rechecked. There is no automatic cloud upload, shared task cache or execution of user-provided scripts.
 
-## Tests and original college lab
+## CSV deduplication and tests
+
+Choose **College CSV** in the sidebar and run **same_count_swap**. Both the source and export have four distinct IDs, but the export replaces `003` with `005`. The output-only check accepts it. The [verifier](verifier.py) checks each ID against the original name and fee. It flags missing, extra, duplicate and changed IDs once per issue type. It preserves leading zeros and detects changes on any duplicate row. Identical source copies and reordered output are allowed. The parser rejects conflicting references. This specialized comparison complements the general table check, which validates structure and required cells.
 
 ```sh
-uv run --locked pytest -q -rs
-uv run --locked ruff check .
-uv run --locked ruff format --check .
+uv run --no-sync python lab.py
+uv run --no-sync python measure.py
+uv run --no-sync pytest -q -rs
+uv run --no-sync ruff check .
+uv run --no-sync ruff format --check .
 ```
 
-See the [verification record](VERIFICATION.md). The general workspace runs independently of the original **College CSV** workspace in the sidebar. That separate exercise still needs the participant's [verify function](verifier.py) and one original test. Its unchanged [benchmark](lab.py) exits 1 until all eight cases match. Run `python lab.py` and `python measure.py` for that exercise only.
+See the [verification record](VERIFICATION.md) for the tested environment, benchmark, demo cases and limitations. The original benchmark, answer key, source and eight synthetic exports remain unchanged.
 
-The original starter credits ChatGPT for its scaffold, synthetic data, baseline and benchmark. OpenAI Codex prepared the surrounding application, generic checks, tracking integration, optional AI tools, synthetic training examples, tests and documentation. Disclose the actual human and AI contributions before any submission.
+## Attribution
+
+ChatGPT supplied the starter scaffold, synthetic data, expected answers, baseline and original benchmark. OpenAI Codex implemented the application, general checks, tracking, CSV verifier, additional tests, optional AI tools, synthetic training data and documentation. The trained adapters use Qwen2.5-Instruct, PyTorch, Transformers and PEFT. No independently authored participant code is claimed in this release.

@@ -1,4 +1,4 @@
-"""No stubs here. Pending cases stay visible until the participant implements verify."""
+"""Exercise the installed verifier and the independent report path."""
 
 import json
 
@@ -18,8 +18,6 @@ CASES = json.loads((lab.ROOT / "expected.json").read_text())
 
 def check(source, output, expected):
     r = run(source, output)
-    if r.reason_code == "verifier_pending":
-        pytest.skip("BLOCKED: participant verifier pending")
     assert r.verdict == ("FAIL" if expected else "PASS")
     assert r.finding_count == len(expected)
     assert r.affected_id_count == len({key for _, key in expected})
@@ -71,3 +69,49 @@ def test_permutation_and_mutation(ids, data):
     check(repeated, H + output, [])
     changed = output.replace(f"{key:04},College,".encode(), f"{key:04},College ,".encode())
     check(repeated, H + changed, [("changed", f"{key:04}")])
+
+
+def test_mixed_export_reconciles_each_issue_and_logical_record():
+    # A quoted newline spans two physical lines but still occupies one record.
+    original = H + b'007,"North,\nCampus",0100\n' * 2 + b'7,"North,\nCampus",100\n'
+    candidate = H + b'007,"North,\nCampus",0100\n' + b"007,South,100\n" * 2 + b"X,North,0\n" * 3
+    report = run(original, candidate)
+    assert report.verdict == "FAIL"
+    assert (report.finding_count, report.affected_id_count) == (5, 3)
+    assert [(f.code, f.college_id) for f in report.findings] == [
+        ("changed", "007"),
+        ("duplicate", "007"),
+        ("duplicate", "X"),
+        ("extra", "X"),
+        ("missing", "7"),
+    ]
+    change = report.findings[0]
+    assert change.source_records == [1, 2] and change.output_records == [1, 2, 3]
+    assert change.difference_count == 4
+    assert change.differences[0].expected == "0100"
+    assert change.differences[0].observed == "100"
+
+
+def test_direct_verifier_rejects_conflicting_originals():
+    row = {"college_id": "A", "name": "Same", "fee_inr": "10"}
+    with pytest.raises(ValueError, match="Conflicting"):
+        lab.verify([row, dict(row, name="Other")], [row])
+
+
+def test_distinct_source_duplicates_and_inputs_preserved():
+    source = lab.read("source.csv")
+    output = lab.read("cases/reordered.csv")
+    before = [row.copy() for row in source + output]
+    assert lab.verify(source, output) == []
+    assert source + output == before
+
+
+def test_real_verifier_truncates_evidence_without_losing_totals():
+    source = H + b"".join(f"{i:04},A,9\n".encode() for i in range(120))
+    result = run(source, H + b"0000,X,0\n" * 21)
+    assert result.verdict == "FAIL" and result.findings_truncated
+    assert result.affected_id_count == 120 and result.finding_count == 121
+    assert len(result.findings) == 100
+    changed = result.findings[0]
+    assert changed.difference_count == 42 and len(changed.differences) == 10
+    assert changed.evidence_truncated

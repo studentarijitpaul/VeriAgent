@@ -1,4 +1,4 @@
-"""Reconcile only the issues actually returned by the participant."""
+"""Reconcile only the issues actually returned by the verifier."""
 
 import json
 from dataclasses import asdict, dataclass, field
