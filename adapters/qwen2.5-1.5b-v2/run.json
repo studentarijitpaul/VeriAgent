@@ -1,0 +1,81 @@
+{
+  "first_epoch_code": "d14333d4d10da3b2e50fd27fdd8a0b43abc98218",
+  "continuation_code_sha256": "2a2158eaa9068c43b758bfa7c70071674a36bd6d430636985dd1d11af4c96d45",
+  "method": "LoRA on q_proj and v_proj in layers 12 through 27 inclusive",
+  "base": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "commands": [
+    "python -m training.fit_v2 --base models/large --epochs 1 --batch 4 --layers 16 --out runs/expanded",
+    "python -m training.fit_v2 --base models/large --epochs 1 --batch 4 --layers 16 --warm-start runs/expanded/epoch-1 --out runs/continued"
+  ],
+  "recovery": "Original two-epoch process terminated with exit 137 after logging update 95. Discarded incomplete epoch. Restarted epoch 2 from epoch 1 adapter with fresh AdamW and activation checkpointing. Second process used MALLOC_ARENA_MAX=2 and MALLOC_TRIM_THRESHOLD_=131072.",
+  "optimizer": "AdamW",
+  "learning_rates": [
+    0.0003,
+    0.0001
+  ],
+  "gradient_norm_clip": 1.0,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "cpu_threads": 6,
+  "precision": "float32",
+  "python": "3.12.16",
+  "packages": {
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "accelerate": "1.16.0",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.5"
+  },
+  "data_sha256": {
+    "training/v2/test.jsonl": "48c2c3f55446fcef3d74dd2a02dd991603416972902317886ca6b7825ced46e1",
+    "training/v2/train.jsonl": "c5739d4043c9c7e231675f0d50e172de4af987ea6a5cedd37aea2a7a5b24dfa6",
+    "training/v2/validation.jsonl": "4e33d23afe701428887fcc7109909b464e9ec5c4b15b3aafdc6198170503a23f"
+  },
+  "selection": "Lowest mean validation loss, then earlier epoch. Test requests excluded.",
+  "epochs": [
+    {
+      "adapted_layers": 16,
+      "batch_size": 4,
+      "device": "cpu",
+      "epoch": 1,
+      "examples": {
+        "train": 240,
+        "validation": 24
+      },
+      "lr": 0.0003,
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "seed": 42,
+      "steps": 60,
+      "train_loss": 0.5543236069002887,
+      "trainable_parameters": 622592,
+      "validation_loss": 0.29151641682256013
+    },
+    {
+      "adapted_layers": 16,
+      "batch_size": 4,
+      "device": "cpu",
+      "epoch": 2,
+      "examples": {
+        "train": 240,
+        "validation": 24
+      },
+      "lr": 0.0001,
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "seed": 42,
+      "steps": 120,
+      "train_loss": 0.24517242218134924,
+      "trainable_parameters": 622592,
+      "validation_loss": 0.2730382563022431,
+      "warm_start_epoch": 1
+    }
+  ],
+  "selected_epoch": 2,
+  "adapter_sha256": "f6a58cd12eef03a8c742d8c7063ef85d75d2ca04b5b7488a8dffa2b744b492b4"
+}

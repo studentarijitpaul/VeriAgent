@@ -1,0 +1,794 @@
+{
+  "test": "training/v2/test.jsonl",
+  "sha256": "48c2c3f55446fcef3d74dd2a02dd991603416972902317886ca6b7825ced46e1",
+  "device": "cpu",
+  "do_sample": false,
+  "models": {
+    "0.5B v1": {
+      "counts": {
+        "total": 24,
+        "valid": 15,
+        "exact": 4,
+        "instruction_requests": 21,
+        "correct_instructions": 4,
+        "ambiguous_requests": 3,
+        "asked_on_ambiguous": 2
+      },
+      "batch_size": 6,
+      "max_new_tokens": 160,
+      "rows": [
+        {
+          "request": "The handover memo needs the literal phrase \"Open tickets\".",
+          "expected": {
+            "instructions": "Include \"Open tickets\""
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Include \"Open tickets\""
+          }
+        },
+        {
+          "request": "Reject any newsletter containing the phrase double your money.",
+          "expected": {
+            "instructions": "Exclude \"double your money\""
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Exclude \"double your money\""
+          }
+        },
+        {
+          "request": "Keep the museum label between 35 and 55 words.",
+          "expected": {
+            "instructions": "Use 35 to 55 words"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Use 35 to 55 words"
+          }
+        },
+        {
+          "request": "In the service bulletin include \"Maintenance window\" and leave out \"Internal only\".",
+          "expected": {
+            "instructions": "Include \"Maintenance window\"\nExclude \"Internal only\""
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Include \"Maintenance window\"\nExclude \"Internal only\""
+          }
+        },
+        {
+          "request": "The shipment JSON should say delivered is false.",
+          "expected": {
+            "instructions": "Expect /delivered = false"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Use 20 to 100 words"
+          }
+        },
+        {
+          "request": "Check that the first entry of the JSON array parcels has tracking_id set to the string 0093.",
+          "expected": {
+            "instructions": "Expect /parcels/0/tracking_id = \"0093\""
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Use 20 to 100 words"
+          }
+        },
+        {
+          "request": "Verify the response JSON. Its code must be 202 and its queued flag must be true.",
+          "expected": {
+            "instructions": "Expect /code = 202\nExpect /queued = true"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "In the backup manifest JSON, last_error must be null.",
+          "expected": {
+            "instructions": "Expect /last_error = null"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Include \"last_error\""
+          }
+        },
+        {
+          "request": "Validate a CSV containing exactly 17 book records with headers isbn, shelf in that order. No isbn may be blank.",
+          "expected": {
+            "instructions": "Table {\"columns\":[\"isbn\",\"shelf\"],\"rows\":17,\"required\":[\"isbn\"]}"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        },
+        {
+          "request": "The sensor export needs 240 CSV rows under the ordered headings timestamp, node, value.",
+          "expected": {
+            "instructions": "Table {\"columns\":[\"timestamp\",\"node\",\"value\"],\"rows\":240}"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        },
+        {
+          "request": "I need a CSV with fields route then stops, 9 data rows and both fields filled in.",
+          "expected": {
+            "instructions": "Table {\"columns\":[\"route\",\"stops\"],\"rows\":9,\"required\":[\"route\",\"stops\"]}"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Table {\"columns\":[\"route\",\"stops\"],\"rows\":9}"
+          }
+        },
+        {
+          "request": "The reported attendance count should be precisely 317.",
+          "expected": {
+            "instructions": "Target 317 +/- 0"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        },
+        {
+          "request": "Check for a mean score of 7.25 with an absolute tolerance of 0.03.",
+          "expected": {
+            "instructions": "Target 7.25 +/- 0.03"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Accuracy >= 0.75 against [\"7.25\"]"
+          }
+        },
+        {
+          "request": "Accept a temperature reading no further than 0.4 from -6.5.",
+          "expected": {
+            "instructions": "Target -6.5 +/- 0.4"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "For the classifier, the true labels in order are fox, owl, owl, fox. Require 75% accuracy or better.",
+          "expected": {
+            "instructions": "Accuracy >= 0.75 against [\"fox\",\"owl\",\"owl\",\"fox\"]"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Use 75 to 100 words"
+          }
+        },
+        {
+          "request": "Check the predictions against [\"late\",\"early\",\"late\"] and require minimum accuracy 0.9.",
+          "expected": {
+            "instructions": "Accuracy >= 0.9 against [\"late\",\"early\",\"late\"]"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Use this trusted SHA-256 to verify the field notes file: a0201f5ab165ffc2e853e5421a730619248a40eb5463670cf03da8de1077df37",
+          "expected": {
+            "instructions": "SHA256 a0201f5ab165ffc2e853e5421a730619248a40eb5463670cf03da8de1077df37"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Send this to a reviewer with the question \"Does the translation preserve the humor?\"",
+          "expected": {
+            "instructions": "Review \"Does the translation preserve the humor?\""
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What is the definition of humor?"
+          }
+        },
+        {
+          "request": "Request a manual assessment: \"Is the proposed logo legible at small sizes?\"",
+          "expected": {
+            "instructions": "Review \"Is the proposed logo legible at small sizes?\""
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Include \"Is the proposed logo legible at small sizes?\""
+          }
+        },
+        {
+          "request": "The notice must contain \"Downtime\" and the JSON field online must equal false.",
+          "expected": {
+            "instructions": "Include \"Downtime\"\nExpect /online = false"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Include \"Downtime\"\nExclude \"online\""
+          }
+        },
+        {
+          "request": "Check a 12 to 18 word caption and a separate numeric answer of exactly 63.",
+          "expected": {
+            "instructions": "Use 12 to 18 words\nTarget 63 +/- 0"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Step 1 · A required phrase contains a forbidden phrase."
+        },
+        {
+          "request": "Make sure this recommendation engine is good enough.",
+          "expected": {
+            "question": "What metric, minimum score and reference data should I use?"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What are some possible thresholds?"
+          }
+        },
+        {
+          "request": "Check that the archive is unchanged.",
+          "expected": {
+            "question": "What is the trusted SHA-256 digest of the original archive?"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What SHA-256 hash should I use?"
+          }
+        },
+        {
+          "request": "Require at least 65 words but allow at most 30.",
+          "expected": {
+            "question": "Which word count range should I use?"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Step 1 · Use consistent, nonnegative integer word limits."
+        }
+      ],
+      "source": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+      },
+      "adapter": "adapters/qwen2.5-0.5b-v1",
+      "adapter_sha256": "e63f7ce76236cfed1aa421e2a9912f4a6570cbf4c4bb4e214adcb018cb96727f"
+    },
+    "1.5B original": {
+      "counts": {
+        "total": 24,
+        "valid": 1,
+        "exact": 0,
+        "instruction_requests": 21,
+        "correct_instructions": 0,
+        "ambiguous_requests": 3,
+        "asked_on_ambiguous": 0
+      },
+      "batch_size": 6,
+      "max_new_tokens": 160,
+      "rows": [
+        {
+          "request": "The handover memo needs the literal phrase \"Open tickets\".",
+          "expected": {
+            "instructions": "Include \"Open tickets\""
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        },
+        {
+          "request": "Reject any newsletter containing the phrase double your money.",
+          "expected": {
+            "instructions": "Exclude \"double your money\""
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        },
+        {
+          "request": "Keep the museum label between 35 and 55 words.",
+          "expected": {
+            "instructions": "Use 35 to 55 words"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "In the service bulletin include \"Maintenance window\" and leave out \"Internal only\".",
+          "expected": {
+            "instructions": "Include \"Maintenance window\"\nExclude \"Internal only\""
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        },
+        {
+          "request": "The shipment JSON should say delivered is false.",
+          "expected": {
+            "instructions": "Expect /delivered = false"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        {
+          "request": "Check that the first entry of the JSON array parcels has tracking_id set to the string 0093.",
+          "expected": {
+            "instructions": "Expect /parcels/0/tracking_id = \"0093\""
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Verify the response JSON. Its code must be 202 and its queued flag must be true.",
+          "expected": {
+            "instructions": "Expect /code = 202\nExpect /queued = true"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        {
+          "request": "In the backup manifest JSON, last_error must be null.",
+          "expected": {
+            "instructions": "Expect /last_error = null"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Validate a CSV containing exactly 17 book records with headers isbn, shelf in that order. No isbn may be blank.",
+          "expected": {
+            "instructions": "Table {\"columns\":[\"isbn\",\"shelf\"],\"rows\":17,\"required\":[\"isbn\"]}"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "The sensor export needs 240 CSV rows under the ordered headings timestamp, node, value.",
+          "expected": {
+            "instructions": "Table {\"columns\":[\"timestamp\",\"node\",\"value\"],\"rows\":240}"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Generation length limit reached."
+        },
+        {
+          "request": "I need a CSV with fields route then stops, 9 data rows and both fields filled in.",
+          "expected": {
+            "instructions": "Table {\"columns\":[\"route\",\"stops\"],\"rows\":9,\"required\":[\"route\",\"stops\"]}"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "The reported attendance count should be precisely 317.",
+          "expected": {
+            "instructions": "Target 317 +/- 0"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        {
+          "request": "Check for a mean score of 7.25 with an absolute tolerance of 0.03.",
+          "expected": {
+            "instructions": "Target 7.25 +/- 0.03"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Accept a temperature reading no further than 0.4 from -6.5.",
+          "expected": {
+            "instructions": "Target -6.5 +/- 0.4"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "For the classifier, the true labels in order are fox, owl, owl, fox. Require 75% accuracy or better.",
+          "expected": {
+            "instructions": "Accuracy >= 0.75 against [\"fox\",\"owl\",\"owl\",\"fox\"]"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Check the predictions against [\"late\",\"early\",\"late\"] and require minimum accuracy 0.9.",
+          "expected": {
+            "instructions": "Accuracy >= 0.9 against [\"late\",\"early\",\"late\"]"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Use valid UTF-8 JSON with bounded nesting."
+        },
+        {
+          "request": "Use this trusted SHA-256 to verify the field notes file: a0201f5ab165ffc2e853e5421a730619248a40eb5463670cf03da8de1077df37",
+          "expected": {
+            "instructions": "SHA256 a0201f5ab165ffc2e853e5421a730619248a40eb5463670cf03da8de1077df37"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Send this to a reviewer with the question \"Does the translation preserve the humor?\"",
+          "expected": {
+            "instructions": "Review \"Does the translation preserve the humor?\""
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "Does the translation preserve the humor?"
+          }
+        },
+        {
+          "request": "Request a manual assessment: \"Is the proposed logo legible at small sizes?\"",
+          "expected": {
+            "instructions": "Review \"Is the proposed logo legible at small sizes?\""
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        {
+          "request": "The notice must contain \"Downtime\" and the JSON field online must equal false.",
+          "expected": {
+            "instructions": "Include \"Downtime\"\nExpect /online = false"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        {
+          "request": "Check a 12 to 18 word caption and a separate numeric answer of exactly 63.",
+          "expected": {
+            "instructions": "Use 12 to 18 words\nTarget 63 +/- 0"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Make sure this recommendation engine is good enough.",
+          "expected": {
+            "question": "What metric, minimum score and reference data should I use?"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Check that the archive is unchanged.",
+          "expected": {
+            "question": "What is the trusted SHA-256 digest of the original archive?"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        },
+        {
+          "request": "Require at least 65 words but allow at most 30.",
+          "expected": {
+            "question": "Which word count range should I use?"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Expected exactly one set of instructions or one question."
+        }
+      ],
+      "source": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+      },
+      "adapter": null
+    },
+    "1.5B v2": {
+      "counts": {
+        "total": 24,
+        "valid": 22,
+        "exact": 13,
+        "instruction_requests": 21,
+        "correct_instructions": 13,
+        "ambiguous_requests": 3,
+        "asked_on_ambiguous": 3
+      },
+      "batch_size": 6,
+      "max_new_tokens": 160,
+      "rows": [
+        {
+          "request": "The handover memo needs the literal phrase \"Open tickets\".",
+          "expected": {
+            "instructions": "Include \"Open tickets\""
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Include \"Open tickets\""
+          }
+        },
+        {
+          "request": "Reject any newsletter containing the phrase double your money.",
+          "expected": {
+            "instructions": "Exclude \"double your money\""
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What are acceptable criteria for determining whether a newsletter contains the phrase 'double your money'? "
+          }
+        },
+        {
+          "request": "Keep the museum label between 35 and 55 words.",
+          "expected": {
+            "instructions": "Use 35 to 55 words"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Use 35 to 55 words"
+          }
+        },
+        {
+          "request": "In the service bulletin include \"Maintenance window\" and leave out \"Internal only\".",
+          "expected": {
+            "instructions": "Include \"Maintenance window\"\nExclude \"Internal only\""
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Include \"Maintenance window\"\nExclude \"Internal only\""
+          }
+        },
+        {
+          "request": "The shipment JSON should say delivered is false.",
+          "expected": {
+            "instructions": "Expect /delivered = false"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What table column name and value should be excluded?"
+          }
+        },
+        {
+          "request": "Check that the first entry of the JSON array parcels has tracking_id set to the string 0093.",
+          "expected": {
+            "instructions": "Expect /parcels/0/tracking_id = \"0093\""
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Expect /parcels[0]/tracking_id = \"0093\""
+          }
+        },
+        {
+          "request": "Verify the response JSON. Its code must be 202 and its queued flag must be true.",
+          "expected": {
+            "instructions": "Expect /code = 202\nExpect /queued = true"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Expect /code = 202\nExpect /queued = true"
+          }
+        },
+        {
+          "request": "In the backup manifest JSON, last_error must be null.",
+          "expected": {
+            "instructions": "Expect /last_error = null"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Expect /last_error = null"
+          }
+        },
+        {
+          "request": "Validate a CSV containing exactly 17 book records with headers isbn, shelf in that order. No isbn may be blank.",
+          "expected": {
+            "instructions": "Table {\"columns\":[\"isbn\",\"shelf\"],\"rows\":17,\"required\":[\"isbn\"]}"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Table {\"columns\":[\"isbn\",\"shelf\"],\"rows\":17,\"required\":[\"isbn\"]}"
+          }
+        },
+        {
+          "request": "The sensor export needs 240 CSV rows under the ordered headings timestamp, node, value.",
+          "expected": {
+            "instructions": "Table {\"columns\":[\"timestamp\",\"node\",\"value\"],\"rows\":240}"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Table {\"columns\":[\"timestamp\",\"node\",\"value\"],\"rows\":240}"
+          }
+        },
+        {
+          "request": "I need a CSV with fields route then stops, 9 data rows and both fields filled in.",
+          "expected": {
+            "instructions": "Table {\"columns\":[\"route\",\"stops\"],\"rows\":9,\"required\":[\"route\",\"stops\"]}"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Step 1 · Specify columns, data row count and optional required columns."
+        },
+        {
+          "request": "The reported attendance count should be precisely 317.",
+          "expected": {
+            "instructions": "Target 317 +/- 0"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Target 317 +/- 0"
+          }
+        },
+        {
+          "request": "Check for a mean score of 7.25 with an absolute tolerance of 0.03.",
+          "expected": {
+            "instructions": "Target 7.25 +/- 0.03"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Target 7.25 +/- 0.03"
+          }
+        },
+        {
+          "request": "Accept a temperature reading no further than 0.4 from -6.5.",
+          "expected": {
+            "instructions": "Target -6.5 +/- 0.4"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Target -6.9 +/- 0.4"
+          }
+        },
+        {
+          "request": "For the classifier, the true labels in order are fox, owl, owl, fox. Require 75% accuracy or better.",
+          "expected": {
+            "instructions": "Accuracy >= 0.75 against [\"fox\",\"owl\",\"owl\",\"fox\"]"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Accuracy >= 0.75 against [\"fox\",\"owl\"]"
+          }
+        },
+        {
+          "request": "Check the predictions against [\"late\",\"early\",\"late\"] and require minimum accuracy 0.9.",
+          "expected": {
+            "instructions": "Accuracy >= 0.9 against [\"late\",\"early\",\"late\"]"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Accuracy >= 0.9 against [\"late\",\"early\",\"late\"]"
+          }
+        },
+        {
+          "request": "Use this trusted SHA-256 to verify the field notes file: a0201f5ab165ffc2e853e5421a730619248a40eb5463670cf03da8de1077df37",
+          "expected": {
+            "instructions": "SHA256 a0201f5ab165ffc2e853e5421a730619248a40eb5463670cf03da8de1077df37"
+          },
+          "valid": false,
+          "exact": false,
+          "reason": "Line 1 needs a measurable rule. Use the examples or add a Review question."
+        },
+        {
+          "request": "Send this to a reviewer with the question \"Does the translation preserve the humor?\"",
+          "expected": {
+            "instructions": "Review \"Does the translation preserve the humor?\""
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Review \"Does the translation preserve the humor?\""
+          }
+        },
+        {
+          "request": "Request a manual assessment: \"Is the proposed logo legible at small sizes?\"",
+          "expected": {
+            "instructions": "Review \"Is the proposed logo legible at small sizes?\""
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "instructions": "Review \"Is the proposed logo legible at small sizes\""
+          }
+        },
+        {
+          "request": "The notice must contain \"Downtime\" and the JSON field online must equal false.",
+          "expected": {
+            "instructions": "Include \"Downtime\"\nExpect /online = false"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Include \"Downtime\"\nExpect /online = false"
+          }
+        },
+        {
+          "request": "Check a 12 to 18 word caption and a separate numeric answer of exactly 63.",
+          "expected": {
+            "instructions": "Use 12 to 18 words\nTarget 63 +/- 0"
+          },
+          "valid": true,
+          "exact": true,
+          "draft": {
+            "instructions": "Use 12 to 18 words\nTarget 63 +/- 0"
+          }
+        },
+        {
+          "request": "Make sure this recommendation engine is good enough.",
+          "expected": {
+            "question": "What metric, minimum score and reference data should I use?"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What accuracy should I target against [\"recommendation\",\"engine\"]?"
+          }
+        },
+        {
+          "request": "Check that the archive is unchanged.",
+          "expected": {
+            "question": "What is the trusted SHA-256 digest of the original archive?"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What should I compare before checking?"
+          }
+        },
+        {
+          "request": "Require at least 65 words but allow at most 30.",
+          "expected": {
+            "question": "Which word count range should I use?"
+          },
+          "valid": true,
+          "exact": false,
+          "draft": {
+            "question": "What are the minimum and maximum word counts?"
+          }
+        }
+      ],
+      "source": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+      },
+      "adapter": "adapters/qwen2.5-1.5b-v2",
+      "adapter_sha256": "f6a58cd12eef03a8c742d8c7063ef85d75d2ca04b5b7488a8dffa2b744b492b4"
+    }
+  }
+}

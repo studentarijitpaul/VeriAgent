@@ -90,6 +90,11 @@ def main():
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--layers", type=int, default=16)
+    parser.add_argument(
+        "--warm-start",
+        type=Path,
+        help="Continue from a completed fit_v2 epoch with fresh AdamW and reduced memory use.",
+    )
     args = parser.parse_args()
     require(
         0 < args.batch <= 8 and 0 < args.epochs <= 10 and not args.out.exists(),
@@ -99,24 +104,40 @@ def main():
     seed = 42
     rng = random.Random(seed)
     torch.manual_seed(seed)
-    tokenizer, model = load(args.base, device="cpu", train=True)
+    previous_epoch = updates = 0
+    if args.warm_start:
+        saved = json.loads((args.warm_start / "metrics.json").read_bytes())
+        require(
+            saved["examples"] == counts
+            and saved["adapted_layers"] == args.layers
+            and saved["batch_size"] == args.batch
+            and saved["seed"] == seed,
+            "Use matching fit_v2 data and settings for a warm start.",
+        )
+        previous_epoch, updates = saved["epoch"], saved["steps"]
+    tokenizer, model = load(args.base, args.warm_start, device="cpu", train=True)
     depth = model.config.num_hidden_layers
     require(
         0 < args.layers <= depth and model.config.model_type == "qwen2",
         "Select a valid Qwen2 layer count.",
     )
-    config = LoraConfig(
-        task_type=TaskType.CAUSAL_LM,
-        r=8,
-        lora_alpha=16,
-        lora_dropout=0.05,
-        layers_to_transform=list(range(depth - args.layers, depth)),
-        target_modules=["q_proj", "v_proj"],
-        bias="none",
-    )
-    model = get_peft_model(model, config)
+    if args.warm_start:
+        model.gradient_checkpointing_enable(
+            gradient_checkpointing_kwargs={"use_reentrant": False}
+        )
+    else:
+        config = LoraConfig(
+            task_type=TaskType.CAUSAL_LM,
+            r=8,
+            lora_alpha=16,
+            lora_dropout=0.05,
+            layers_to_transform=list(range(depth - args.layers, depth)),
+            target_modules=["q_proj", "v_proj"],
+            bias="none",
+        )
+        model = get_peft_model(model, config)
     params = [p for p in model.parameters() if p.requires_grad]
-    lr = 0.0003
+    lr = 0.0001 if args.warm_start else 0.0003
     opt = torch.optim.AdamW(params, lr=lr)
     train, val = (
         [tokens(tokenizer, pair, 768) for pair in examples(DATA / name, set())]
@@ -125,9 +146,10 @@ def main():
     signature = identity(args.base)
     source = json.loads((args.base / "source.json").read_text())
     args.out.mkdir(parents=True)
-    updates = 0
+    for _ in range(previous_epoch):
+        rng.shuffle(train)
     start = time.monotonic()
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(previous_epoch + 1, previous_epoch + args.epochs + 1):
         rng.shuffle(train)
         model.train()
         train_losses = []
@@ -154,6 +176,7 @@ def main():
         metrics = {
             **source,
             "epoch": epoch,
+            "warm_start_epoch": previous_epoch or None,
             "steps": updates,
             "seed": seed,
             "lr": lr,

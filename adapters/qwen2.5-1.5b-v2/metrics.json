@@ -1,0 +1,1 @@
+{"adapted_layers":16,"batch_size":4,"device":"cpu","epoch":2,"examples":{"train":240,"validation":24},"lr":0.0001,"model":"Qwen/Qwen2.5-1.5B-Instruct","revision":"989aa7980e4cf806f80c7fef2b1adb7bc71aa306","seed":42,"steps":120,"train_loss":0.24517242218134924,"trainable_parameters":622592,"validation_loss":0.2730382563022431,"warm_start_epoch":1}
